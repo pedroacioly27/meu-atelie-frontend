@@ -467,7 +467,7 @@ function openEditPart(
 
   partName.value = name;
 
-  partWeight.value = weight;
+  partWeight.value = Number(weight);
 
   showPartModal.value = true;
 }
