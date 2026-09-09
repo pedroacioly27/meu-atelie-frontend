@@ -43,11 +43,11 @@
         <span> Última encomenda </span>
 
         <strong>
-          {{ orders[0]?.clientName || "—" }}
+          {{ latestOrder?.clientName || "—" }}
         </strong>
 
         <small>
-          {{ orders[0]?.description || "Nenhuma ainda" }}
+          {{ latestOrder?.description || "Nenhuma ainda" }}
         </small>
       </div>
     </div>
@@ -124,6 +124,10 @@ const totalPieces = computed(() => {
     (sum, order) => sum + (order.pieces?.length || 0),
     0,
   );
+});
+
+const latestOrder = computed(() => {
+  return [...orders.value].sort((a, b) => b.id - a.id)[0];
 });
 
 onMounted(async () => {

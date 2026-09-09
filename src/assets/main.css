@@ -7,7 +7,6 @@
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
-
   color: #46373d;
   background: #fff8fa;
   font-synthesis: none;
@@ -258,8 +257,8 @@ button {
 ================================ */
 
 /*
-   Mantém os botões separados quando
-   aparecem juntos em qualquer área.
+  Mantém os botões separados quando
+  aparecem juntos em qualquer área.
 */
 
 .detail-head > div:last-child,
@@ -454,6 +453,16 @@ button {
   align-items: center;
   padding: 0 15px;
   box-shadow: 0 5px 20px rgba(180, 100, 125, 0.04);
+  transition: 0.15s ease;
+}
+
+/*
+  Quando o input estiver selecionado,
+  o efeito visual acontece na caixa inteira.
+*/
+.search:focus-within {
+  border-color: #d889a4;
+  box-shadow: 0 0 0 3px rgba(216, 137, 164, 0.12);
 }
 
 .search span {
@@ -467,6 +476,16 @@ button {
   padding: 15px;
   width: 100%;
   background: transparent;
+}
+
+/*
+  Remove qualquer efeito próprio do input.
+  O efeito fica somente na .search.
+*/
+.search input:focus {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
 }
 
 /* ================================
@@ -703,6 +722,15 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(216, 137, 164, 0.12);
 }
 
+/*
+  A busca é uma exceção:
+  remove o foco individual do input.
+*/
+.search input:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
 .alert {
   background: #fbe9ed;
   color: #a6536e;
@@ -720,8 +748,9 @@ textarea:focus {
 }
 
 /*
-   Espaço entre os botões da encomenda
+  Espaço entre os botões da encomenda
 */
+
 .details .detail-head > div:last-child {
   display: flex;
   align-items: center;
@@ -777,9 +806,9 @@ textarea:focus {
 ================================ */
 
 /*
-   Se existir uma div com os botões
-   "Editar peça" e "Excluir",
-   eles ficam separados.
+  Se existir uma div com os botões
+  "Editar peça" e "Excluir",
+  eles ficam separados.
 */
 
 .piece-card > div:last-child,
@@ -839,30 +868,25 @@ textarea:focus {
 }
 
 /*
-   ITEM DA PARTE
-
-   Aqui aumentamos o espaço entre:
-   nome -> peso -> ações
+  ITEM DA PARTE
+  Aqui aumentamos o espaço entre:
+  nome -> peso -> ações
 */
 
 .part-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   gap: 28px;
-
   padding: 11px 16px;
-
   background: #fff7f9;
   border: 1px solid #f2e0e6;
   border-radius: 9px;
-
   font-size: 14px;
 }
 
 /*
-   Nome da parte
+  Nome da parte
 */
 
 .part-item > span {
@@ -873,10 +897,9 @@ textarea:focus {
 }
 
 /*
-   Peso da parte
-
-   Fica visualmente separado
-   do nome.
+  Peso da parte
+  Fica visualmente separado
+  do nome.
 */
 
 .part-item > strong {
@@ -896,10 +919,10 @@ textarea:focus {
   align-items: center;
 
   /*
-     Espaço entre Editar e Excluir
+    Espaço entre Editar e Excluir
   */
-  gap: 16px;
 
+  gap: 16px;
   margin-left: 18px;
   flex-shrink: 0;
 }
@@ -912,16 +935,17 @@ textarea:focus {
   font-weight: 700;
 
   /*
-     Espaço interno dos botões
+    Espaço interno dos botões
   */
-  padding: 6px 9px;
 
+  padding: 6px 9px;
   border-radius: 7px;
   transition: 0.15s ease;
 
   /*
-     Evita que o texto fique colado
+    Evita que o texto fique colado
   */
+
   white-space: nowrap;
 }
 
@@ -930,8 +954,8 @@ textarea:focus {
 }
 
 /*
-   Caso os botões estejam diretamente
-   dentro do part-item sem .part-actions
+  Caso os botões estejam diretamente
+  dentro do part-item sem .part-actions
 */
 
 .part-item > button {
@@ -1033,7 +1057,6 @@ textarea:focus {
   display: grid;
   place-items: center;
   padding: 25px;
-
   background:
     radial-gradient(circle at top left, #fbe5ec 0, transparent 35%), #fff7f9;
 }
@@ -1044,7 +1067,6 @@ textarea:focus {
   border: 1px solid #f0dfe5;
   border-radius: 18px;
   padding: 42px;
-
   box-shadow: 0 20px 60px rgba(150, 80, 105, 0.08);
 }
 
@@ -1121,23 +1143,16 @@ textarea:focus {
     top: 0;
     left: 0;
     right: 0;
-
     width: 100%;
     height: 64px;
-
     z-index: 1000;
-
     display: flex;
     flex-direction: row;
     align-items: center;
-
     padding: 10px 12px;
-
     background: #fff1f5;
-
     border-right: 0;
     border-bottom: 1px solid #efd9e1;
-
     box-shadow: 0 4px 15px rgba(170, 90, 115, 0.06);
   }
 
@@ -1170,12 +1185,9 @@ textarea:focus {
     display: flex;
     align-items: center;
     gap: 6px;
-
     margin-left: auto;
-
     overflow-x: auto;
     white-space: nowrap;
-
     scrollbar-width: none;
   }
 
@@ -1187,21 +1199,14 @@ textarea:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 8px 10px;
-
     width: auto;
     height: auto;
-
     border-radius: 9px;
-
     color: #8e747d;
-
     font-size: 12px;
     font-weight: 600;
-
     text-decoration: none;
-
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -1221,13 +1226,10 @@ textarea:focus {
   .sidebar .logout {
     margin: 0;
     padding: 8px;
-
     width: 36px;
     height: 36px;
-
     display: grid;
     place-items: center;
-
     font-size: 0;
     flex-shrink: 0;
   }
@@ -1293,7 +1295,7 @@ textarea:focus {
   }
 
   /*
-     Botões da encomenda no mobile
+    Botões da encomenda no mobile
   */
 
   .detail-head > div:last-child,
@@ -1337,7 +1339,7 @@ textarea:focus {
   }
 
   /*
-     Botões da peça
+    Botões da peça
   */
 
   .piece-card > div:last-child,
@@ -1361,8 +1363,8 @@ textarea:focus {
   }
 
   /*
-     Nome e peso continuam separados
-     no celular
+    Nome e peso continuam separados
+    no celular
   */
 
   .part-item > span {
@@ -1374,20 +1376,15 @@ textarea:focus {
   }
 
   /*
-     Ações da parte
+    Ações da parte
   */
 
   .part-actions {
     width: 100%;
-
     margin-left: 0;
-
     padding-top: 8px;
-
     border-top: 1px solid #f1e4e8;
-
     justify-content: flex-end;
-
     gap: 14px;
   }
 
