@@ -155,14 +155,16 @@ const search = ref('')
 const loading = ref(true)
 
 const filtered = computed(() => {
-  return orders.value.filter(
-    (order) =>
-      order.clientName
-        .toLowerCase()
-        .includes(
-          search.value.toLowerCase(),
-        ),
-  )
+  return [...orders.value]
+    .filter(
+      (order) =>
+        order.clientName
+          .toLowerCase()
+          .includes(
+            search.value.toLowerCase(),
+          ),
+    )
+    .sort((a, b) => b.id - a.id)
 })
 
 onMounted(async () => {
