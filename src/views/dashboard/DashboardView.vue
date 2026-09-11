@@ -132,7 +132,9 @@ const latestOrder = computed(() => {
 
 onMounted(async () => {
   try {
-    orders.value = await getOrders();
+    const data = await getOrders();
+
+    orders.value = data.sort((a, b) => b.id - a.id);
   } finally {
     loading.value = false;
   }
