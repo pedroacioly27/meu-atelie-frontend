@@ -1424,3 +1424,154 @@ textarea:focus {
     width: 100%;
   }
 }
+
+
+/* =========================================
+   MEU ATELIÊ - TEMA ROSA ROSÉ
+========================================= */
+
+:root {
+  --color-pink: #E5A9BC;
+  --color-pink-dark: #B96F89;
+  --color-pink-light: #F1D9E1;
+  --color-pink-soft: #F9EDF1;
+  --color-pink-bg: #F9EDF1;
+
+  --color-cream: #FFF8F2;
+  --color-brown: #704D4C;
+  --color-brown-light: #987777;
+  --color-yellow: #E9C58B;
+
+  --color-text: #60494A;
+  --color-muted: #A58D8E;
+  --color-border: #EACBD5;
+}
+
+/* Fundo geral */
+body {
+  background: #F9EDF1;
+}
+
+/* Menu lateral */
+.sidebar {
+  background: #F1D9E1;
+  border-right-color: #EACBD5;
+}
+
+.sidebar nav a {
+  color: #987777;
+}
+
+.sidebar nav a.router-link-active,
+.sidebar nav a:hover {
+  background: #E5A9BC;
+  color: #704D4C;
+}
+
+.logout:hover {
+  background: #E5A9BC;
+  color: #704D4C;
+}
+
+/* Cabeçalho */
+.topbar {
+  background: #FFFAFB;
+  border-bottom-color: #EACBD5;
+}
+
+/* Botões */
+.primary {
+  background: #D58BA4;
+}
+
+.primary:hover {
+  background: #B96F89;
+}
+
+.secondary {
+  background: #FFFAFB;
+  border-color: #E5A9BC;
+  color: #B96F89;
+}
+
+.secondary:hover {
+  background: #F9EDF1;
+}
+
+/* Cards e painéis */
+.stat,
+.order-row,
+.order-card,
+.form-card,
+.piece-card,
+.empty,
+.modal {
+  background: #FFFAFB;
+  border-color: #EACBD5;
+}
+
+/* Textos de destaque */
+.section-head a,
+.back,
+.card-bottom b,
+.part-item > strong,
+.part-actions button {
+  color: #B96F89;
+}
+
+/* Avatares */
+.avatar,
+.profile-avatar {
+  background: #F1D9E1;
+  color: #704D4C;
+}
+
+/* Campos de pesquisa */
+.search {
+  border-color: #E5A9BC;
+  background: #FFFAFB;
+}
+
+.search:focus-within {
+  border-color: #D58BA4;
+  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.15);
+}
+
+/* Inputs e áreas de texto */
+input,
+textarea {
+  background: #FFFAFB;
+  border-color: #EACBD5;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #D58BA4;
+  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.14);
+}
+
+/* Login e cadastro */
+.login-page {
+  background:
+    radial-gradient(circle at top left, #EFCBD7 0, transparent 40%),
+    radial-gradient(circle at bottom right, #F1D9E1 0, transparent 40%),
+    #F9EDF1;
+}
+
+.login-card {
+  background: #FFFAFB;
+  border-color: #E5A9BC;
+  box-shadow: 0 20px 60px rgba(150, 95, 110, 0.10);
+}
+
+.login-register a {
+  color: #B96F89;
+}
+
+/* Responsividade */
+@media (max-width: 620px) {
+  .sidebar {
+    background: #F1D9E1;
+    border-bottom-color: #EACBD5;
+  }
+}

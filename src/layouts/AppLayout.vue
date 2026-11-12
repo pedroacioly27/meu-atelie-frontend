@@ -2,22 +2,17 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark"> B </span>
-
-        <div>
-          <strong>Biscuit</strong>
-          <small>Manager</small>
-        </div>
+        <img :src="logo" alt="Meu Ateliê" class="brand-logo" />
       </div>
 
       <nav>
-        <RouterLink to="/"> Home </RouterLink>
+        <RouterLink to="/">Home</RouterLink>
 
-        <RouterLink to="/orders"> Encomendas </RouterLink>
+        <RouterLink to="/orders">Encomendas</RouterLink>
 
-        <RouterLink to="/pieces/search"> Peças </RouterLink>
+        <RouterLink to="/pieces/search">Peças</RouterLink>
 
-        <RouterLink to="/profile"> Perfil </RouterLink>
+        <RouterLink to="/profile">Perfil</RouterLink>
       </nav>
 
       <button class="logout" @click="logout">Sair</button>
@@ -26,7 +21,7 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <span class="eyebrow"> Biscuit Manager </span>
+          <span class="eyebrow">Meu Ateliê</span>
 
           <h1>
             {{ title }}
@@ -34,7 +29,6 @@
         </div>
 
         <div class="user-chip">
-          
           <span>
             {{ auth.user?.name }}
           </span>
@@ -50,15 +44,12 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-
 import { useRoute, useRouter, RouterLink } from "vue-router";
-
 import { useAuthStore } from "../stores/auth";
+import logo from "../assets/logo-meu-atelie.png";
 
 const route = useRoute();
-
 const router = useRouter();
-
 const auth = useAuthStore();
 
 const title = computed(() => {
@@ -70,12 +61,36 @@ const title = computed(() => {
     return "Encomendas";
   }
 
-  return "Meu perfil";
+  if (route.path.startsWith("/pieces")) {
+    return "Peças";
+  }
+
+  if (route.path.startsWith("/profile")) {
+    return "Meu perfil";
+  }
+
+  return "Meu Ateliê";
 });
 
 function logout() {
   auth.signOut();
-
   router.push("/login");
 }
 </script>
+
+<style scoped>
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px 24px;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  object-fit: contain;
+}
+</style>

@@ -1,24 +1,32 @@
-import { ref, } from 'vue';
-import { useRouter, RouterLink, } from 'vue-router';
-import { useAuthStore, } from '../../stores/auth';
+import { ref } from "vue";
+import { useRouter, RouterLink } from "vue-router";
+import { useAuthStore } from "../../stores/auth";
 const router = useRouter();
 const auth = useAuthStore();
-const email = ref('');
-const password = ref('');
-const error = ref('');
+const email = ref("");
+const password = ref("");
+const error = ref("");
 const loading = ref(false);
 async function submit() {
     loading.value = true;
-    error.value = '';
+    error.value = "";
     try {
         await auth.signIn(email.value, password.value);
-        router.push('/');
+        router.push("/");
     }
     catch (e) {
-        error.value =
-            e.response?.data?.message?.[0] ||
-                e.response?.data?.message ||
-                'Não foi possível entrar.';
+        if (e.response?.status === 401) {
+            error.value = "E-mail ou senha incorretos.";
+        }
+        else if (e.response?.status === 400) {
+            error.value = "Verifique os dados informados.";
+        }
+        else if (!e.response) {
+            error.value = "Não foi possível conectar ao servidor.";
+        }
+        else {
+            error.value = "Não foi possível entrar. Tente novamente.";
+        }
     }
     finally {
         loading.value = false;
@@ -92,9 +100,7 @@ __VLS_asFunctionalElement1(__VLS_intrinsics.button, __VLS_intrinsics.button)({
 });
 /** @type {__VLS_StyleScopedClasses['primary']} */ ;
 /** @type {__VLS_StyleScopedClasses['full']} */ ;
-(__VLS_ctx.loading
-    ? 'Entrando...'
-    : 'Entrar');
+(__VLS_ctx.loading ? "Entrando..." : "Entrar");
 __VLS_asFunctionalElement1(__VLS_intrinsics.br)({});
 __VLS_asFunctionalElement1(__VLS_intrinsics.div, __VLS_intrinsics.div)({
     ...{ class: "login-register" },

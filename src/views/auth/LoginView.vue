@@ -1,17 +1,12 @@
 <template>
   <div class="login-page">
     <div class="login-card">
-      <div class="brand center">
-        <span class="brand-mark"> B </span>
-
-        <div>
-          <strong>Biscuit</strong>
-          <small>Manager</small>
-        </div>
+      <div class="brand center auth-brand">
+        <img :src="logo" alt="Meu Ateliê" class="auth-brand-logo" />
       </div>
 
       <div class="login-heading">
-        <span class="eyebrow"> Bem-vinda de volta </span>
+        <span class="eyebrow">Bem-vinda de volta</span>
 
         <h1>Entre na sua conta</h1>
 
@@ -49,11 +44,11 @@
           {{ loading ? "Entrando..." : "Entrar" }}
         </button>
       </form>
-      <br />
-      <div class="login-register">
-        <span> Ainda não tem uma conta? </span>
 
-        <RouterLink to="/register"> Criar conta </RouterLink>
+      <div class="login-register">
+        <span>Ainda não tem uma conta?</span>
+
+        <RouterLink to="/register">Criar conta</RouterLink>
       </div>
     </div>
   </div>
@@ -61,21 +56,16 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-
 import { useRouter, RouterLink } from "vue-router";
-
 import { useAuthStore } from "../../stores/auth";
+import logo from "../../assets/logo-meu-atelie.png";
 
 const router = useRouter();
-
 const auth = useAuthStore();
 
 const email = ref("");
-
 const password = ref("");
-
 const error = ref("");
-
 const loading = ref(false);
 
 async function submit() {
@@ -84,7 +74,6 @@ async function submit() {
 
   try {
     await auth.signIn(email.value, password.value);
-
     router.push("/");
   } catch (e: any) {
     if (e.response?.status === 401) {
@@ -101,3 +90,18 @@ async function submit() {
   }
 }
 </script>
+
+<style scoped>
+.auth-brand-logo {
+  display: block;
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.login-register {
+  margin-top: 24px;
+}
+</style>
