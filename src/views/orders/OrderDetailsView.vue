@@ -8,7 +8,9 @@
       <!-- CABEÇALHO DA ENCOMENDA -->
       <div class="detail-head">
         <div>
-          <span class="eyebrow">Encomenda #{{ order.id }}</span>
+          <span class="eyebrow">
+            Encomenda #{{ String(order.orderNumber).padStart(4, "0") }}
+          </span>
 
           <h2>{{ order.clientName }}</h2>
 
@@ -25,13 +27,9 @@
         </div>
 
         <div class="action-group">
-          <button class="secondary" @click="openEditOrder">
-            Editar
-          </button>
+          <button class="secondary" @click="openEditOrder">Editar</button>
 
-          <button class="danger-outline" @click="removeOrder">
-            Excluir
-          </button>
+          <button class="danger-outline" @click="removeOrder">Excluir</button>
         </div>
       </div>
 
@@ -75,15 +73,11 @@
 
             <small v-if="remainingAmount !== null">
               {{
-                remainingAmount > 0
-                  ? "Valor a receber"
-                  : "Encomenda quitada"
+                remainingAmount > 0 ? "Valor a receber" : "Encomenda quitada"
               }}
             </small>
 
-            <small v-else>
-              Informe o valor total para calcular o saldo.
-            </small>
+            <small v-else> Informe o valor total para calcular o saldo. </small>
           </article>
         </div>
       </section>
@@ -107,11 +101,7 @@
 
       <!-- LISTA DE PEÇAS -->
       <div v-else class="piece-list">
-        <div
-          v-for="piece in order.pieces"
-          :key="piece.id"
-          class="piece-card"
-        >
+        <div v-for="piece in order.pieces" :key="piece.id" class="piece-card">
           <div class="piece-info">
             <span class="eyebrow">Peça #{{ piece.id }}</span>
 
@@ -138,21 +128,13 @@
                     <button
                       class="small-button"
                       @click="
-                        openEditPart(
-                          part.id,
-                          part.name,
-                          part.weight,
-                          piece.id
-                        )
+                        openEditPart(part.id, part.name, part.weight, piece.id)
                       "
                     >
                       Editar
                     </button>
 
-                    <button
-                      class="small-danger"
-                      @click="removePart(part.id)"
-                    >
+                    <button class="small-danger" @click="removePart(part.id)">
                       Excluir
                     </button>
                   </div>
@@ -161,10 +143,7 @@
 
               <span v-else>Nenhuma parte cadastrada.</span>
 
-              <button
-                class="secondary"
-                @click="openCreatePart(piece.id)"
-              >
+              <button class="secondary" @click="openCreatePart(piece.id)">
                 + Adicionar parte
               </button>
             </div>
@@ -179,10 +158,7 @@
               Editar peça
             </button>
 
-            <button
-              class="danger-outline"
-              @click="removePiece(piece.id)"
-            >
+            <button class="danger-outline" @click="removePiece(piece.id)">
               Excluir
             </button>
           </div>
@@ -229,10 +205,7 @@
             <label>
               Data de entrega
 
-              <input
-                v-model="editDeliveryDate"
-                type="date"
-              />
+              <input v-model="editDeliveryDate" type="date" />
 
               <small>
                 Deixe em branco se a data ainda não estiver definida.
@@ -249,9 +222,7 @@
                 <option value="COMPLETED">Concluída</option>
               </select>
 
-              <small>
-                Selecione a situação atual da encomenda.
-              </small>
+              <small> Selecione a situação atual da encomenda. </small>
             </label>
 
             <p v-if="orderError" class="alert">
@@ -273,11 +244,7 @@
                 type="submit"
                 :disabled="savingOrder || !editClientName.trim()"
               >
-                {{
-                  savingOrder
-                    ? "Salvando..."
-                    : "Salvar alterações"
-                }}
+                {{ savingOrder ? "Salvando..." : "Salvar alterações" }}
               </button>
             </div>
           </form>
@@ -327,9 +294,7 @@
                 placeholder="Ex.: 50.00"
               />
 
-              <small>
-                Se ainda não houve pagamento, informe 0.
-              </small>
+              <small> Se ainda não houve pagamento, informe 0. </small>
             </label>
 
             <div
@@ -364,15 +329,9 @@
               <button
                 class="primary"
                 type="submit"
-                :disabled="
-                  savingFinancial || Boolean(financialError)
-                "
+                :disabled="savingFinancial || Boolean(financialError)"
               >
-                {{
-                  savingFinancial
-                    ? "Salvando..."
-                    : "Salvar valores"
-                }}
+                {{ savingFinancial ? "Salvando..." : "Salvar valores" }}
               </button>
             </div>
           </form>
@@ -397,10 +356,7 @@
           </label>
 
           <div class="modal-actions">
-            <button
-              class="secondary"
-              @click="showPieceModal = false"
-            >
+            <button class="secondary" @click="showPieceModal = false">
               Cancelar
             </button>
 
@@ -429,11 +385,7 @@
           <label>
             Nome da parte
 
-            <input
-              v-model="partName"
-              type="text"
-              placeholder="Ex.: Cabeça"
-            />
+            <input v-model="partName" type="text" placeholder="Ex.: Cabeça" />
           </label>
 
           <label>
@@ -449,20 +401,13 @@
           </label>
 
           <div class="modal-actions">
-            <button
-              class="secondary"
-              @click="showPartModal = false"
-            >
+            <button class="secondary" @click="showPartModal = false">
               Cancelar
             </button>
 
             <button
               class="primary"
-              :disabled="
-                savingPart ||
-                !partName.trim() ||
-                partWeight === null
-              "
+              :disabled="savingPart || !partName.trim() || partWeight === null"
               @click="savePart"
             >
               {{ savingPart ? "Salvando..." : "Salvar" }}
@@ -476,9 +421,7 @@
       </div>
     </div>
 
-    <div v-else class="empty">
-      Carregando...
-    </div>
+    <div v-else class="empty">Carregando...</div>
   </AppLayout>
 </template>
 
@@ -947,8 +890,189 @@ async function removePart(partId: number) {
 </script>
 
 <style scoped>
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+  color: #704d4c;
+}
+
+/* VOLTAR */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: #b96f89;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back:hover {
+  color: #96566f;
+}
+
+/* CABEÇALHO */
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid #eacbd5;
+  border-radius: 20px;
+  background: #fffbfc;
+  box-shadow: 0 4px 14px rgba(185, 111, 137, 0.06);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #b96f89;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.detail-head h2 {
+  margin: 0;
+  color: #704d4c;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.detail-head p {
+  margin: 8px 0 0;
+  color: #927b7b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.detail-head .delivery-date {
+  margin-top: 18px;
+  color: #704d4c;
+  font-size: 0.9rem;
+}
+
+.delivery-date strong {
+  color: #9a6478;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* BOTÕES */
+
+.primary,
+.secondary,
+.danger-outline,
+.small-button,
+.small-danger {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.primary {
+  border: 1px solid #d58ba4;
+  background: #d58ba4;
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  border-color: #b96f89;
+  background: #b96f89;
+  transform: translateY(-1px);
+}
+
+.secondary {
+  border: 1px solid #eacbd5;
+  background: #fff7f9;
+  color: #a7637e;
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: #dba3b7;
+  background: #f9e8ee;
+}
+
+.danger-outline {
+  border: 1px solid #edc4c4;
+  background: #fffafa;
+  color: #bd7474;
+}
+
+.danger-outline:hover {
+  border-color: #d99b9b;
+  background: #fff0f0;
+}
+
+.primary:disabled,
+.secondary:disabled,
+.danger-outline:disabled,
+.small-button:disabled,
+.small-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* TÍTULOS DAS SEÇÕES */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: #704d4c;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.section-head p {
+  margin: 5px 0 0;
+  color: #a18a8a;
+  font-size: 0.88rem;
+}
+
+/* FINANCEIRO */
+
 .finance-section {
-  margin: 28px 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #eacbd5;
+  border-radius: 18px;
+  background: #fffafb;
+}
+
+.finance-section .section-head {
+  margin-bottom: 20px;
 }
 
 .finance-cards {
@@ -963,131 +1087,467 @@ async function removePart(partId: number) {
   gap: 10px;
   min-width: 0;
   padding: 20px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  background: #fff;
+  border: 1px solid #efdce2;
+  border-radius: 15px;
+  background: #fff5f8;
 }
 
 .finance-card > span {
-  color: #6b7280;
-  font-size: 0.9rem;
+  color: #987b83;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
 .finance-card strong {
+  color: #704d4c;
   font-size: 1.35rem;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .finance-card small {
   font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 .finance-pending {
-  border-color: #a7f3d0;
-  background: #ecfdf5;
-  color: #047857;
+  border-color: #eacbd5;
+  background: #fdf0f4;
+}
+
+.finance-pending strong,
+.finance-pending small {
+  color: #b96f89;
 }
 
 .finance-paid {
-  border-color: #86efac;
-  background: #dcfce7;
-  color: #166534;
+  border-color: #cde5d6;
+  background: #f0f8f2;
+}
+
+.finance-paid strong,
+.finance-paid small {
+  color: #56866a;
 }
 
 .finance-unknown {
-  border-color: #d1fae5;
-  background: #f0fdf4;
-  color: #4b5563;
+  border-color: #e9dce0;
+  background: #faf5f6;
 }
 
-.form-divider {
-  padding-top: 14px;
-  border-top: 1px solid #e5e7eb;
+.finance-unknown strong,
+.finance-unknown small {
+  color: #927b7b;
 }
 
-.form-divider h3 {
-  margin: 0 0 6px;
+/* PEÇAS */
+
+.piece-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.form-divider p {
-  margin: 0;
-  color: #6b7280;
+.piece-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 22px;
+  border: 1px solid #eacbd5;
+  border-radius: 17px;
+  background: #fffbfc;
+  box-shadow: 0 3px 12px rgba(185, 111, 137, 0.05);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.piece-card:hover {
+  border-color: #ddb0bf;
+  box-shadow: 0 5px 16px rgba(185, 111, 137, 0.09);
+}
+
+.piece-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.piece-info h3 {
+  margin: 0 0 18px;
+  color: #704d4c;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.piece-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* PARTES */
+
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #f0dfe4;
+}
+
+.parts > span:not(.eyebrow) {
+  color: #a18a8a;
+  font-size: 0.86rem;
+}
+
+.parts .eyebrow {
+  margin-bottom: 0;
+}
+
+.parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.part-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #f0dfe4;
+  border-radius: 11px;
+  background: #fff7f9;
+}
+
+.part-info {
+  color: #876d70;
   font-size: 0.9rem;
 }
 
-.remaining-preview {
+.part-info strong {
+  color: #704d4c;
+}
+
+.part-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.small-button,
+.small-danger {
+  min-height: 32px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.small-button {
+  border: 1px solid #eacbd5;
+  background: #fff;
+  color: #a7637e;
+}
+
+.small-button:hover {
+  background: #f9e8ee;
+}
+
+.small-danger {
+  border: 1px solid #edc4c4;
+  background: #fffafa;
+  color: #bd7474;
+}
+
+.small-danger:hover {
+  background: #fff0f0;
+}
+
+.parts > .secondary {
+  width: fit-content;
+}
+
+/* ESTADO VAZIO */
+
+.empty {
+  padding: 32px 20px;
+  border: 1px dashed #dfb9c6;
+  border-radius: 16px;
+  background: #fff8fa;
+  color: #a18a8a;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* MODAIS */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(75, 48, 56, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.modal {
+  width: min(100%, 460px);
+  max-height: calc(100vh - 40px);
+  padding: 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border: 1px solid #eacbd5;
+  border-radius: 20px;
+  background: #fffbfc;
+  box-shadow: 0 18px 50px rgba(80, 45, 57, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: #dba3b7 transparent;
+}
+
+.modal h2 {
+  margin: 0 0 20px;
+  color: #704d4c;
+  font-size: 1.35rem;
+}
+
+.modal label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px;
+  gap: 7px;
+  color: #795b60;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal input,
+.modal textarea,
+.modal select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid #e7cbd4;
   border-radius: 10px;
-  background: #fdf2f8;
-  color: #9d174d;
+  outline: none;
+  background: #fff;
+  color: #704d4c;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
-.remaining-preview span {
-  font-size: 0.85rem;
+.modal textarea {
+  resize: vertical;
 }
 
-.remaining-preview strong {
-  font-size: 1.2rem;
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  border-color: #d58ba4;
+  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.15);
 }
 
-@media (max-width: 700px) {
-  .finance-cards {
-    grid-template-columns: 1fr;
-  }
+.modal input:disabled {
+  background: #f7eff2;
+  color: #ad9a9e;
+  cursor: not-allowed;
+}
+
+.modal label small {
+  color: #a18a8a;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .order-edit-modal {
   width: min(100%, 560px);
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-sizing: border-box;
-}
-
-.order-edit-modal form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.order-edit-modal {
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
-}
-
-@media (max-height: 700px) {
-  .order-edit-modal {
-    max-height: calc(100vh - 20px);
-  }
 }
 
 .finance-edit-modal {
   width: min(100%, 460px);
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
-}
-
-.finance-edit-modal form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 
 .finance-modal-description {
-  margin: 0 0 16px;
-  color: #6b7280;
+  margin: -8px 0 18px;
+  color: #987b83;
   font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* PRÉVIA DO SALDO */
+
+.remaining-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid #eacbd5;
+  border-radius: 12px;
+  background: #fdf0f4;
+  color: #a7637e;
+}
+
+.remaining-preview span {
+  font-size: 0.84rem;
+}
+
+.remaining-preview strong {
+  color: #b96f89;
+  font-size: 1.25rem;
+}
+
+/* MENSAGENS */
+
+.alert {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #efcaca;
+  border-radius: 10px;
+  background: #fff2f2;
+  color: #b65f5f;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+  .finance-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finance-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .details {
+    gap: 18px;
+  }
+
+  .detail-head {
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .detail-head h2 {
+    font-size: 1.4rem;
+  }
+
+  .action-group {
+    width: 100%;
+  }
+
+  .action-group button {
+    flex: 1;
+  }
+
+  .section-head {
+    align-items: flex-start;
+  }
+
+  .section-head h2 {
+    font-size: 1.08rem;
+  }
+
+  .section-head .primary {
+    flex-shrink: 0;
+    padding: 9px 11px;
+    font-size: 0.8rem;
+  }
+
+  .finance-section {
+    padding: 18px;
+  }
+
+  .finance-section .section-head {
+    flex-direction: column;
+  }
+
+  .finance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-card:last-child {
+    grid-column: auto;
+  }
+
+  .piece-card {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .piece-actions {
+    width: 100%;
+  }
+
+  .piece-actions button {
+    flex: 1;
+  }
+
+  .part-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .part-actions {
+    width: 100%;
+  }
+
+  .part-actions button {
+    flex: 1;
+  }
+
+  .modal {
+    padding: 21px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .section-head {
+    flex-direction: column;
+  }
+
+  .section-head .primary {
+    width: 100%;
+  }
 }
 
 @media (max-height: 700px) {
-  .finance-edit-modal {
+  .modal {
     max-height: calc(100vh - 20px);
   }
 }

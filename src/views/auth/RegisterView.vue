@@ -1,3 +1,4 @@
+
 <template>
   <div class="login-page">
     <div class="login-card">
@@ -7,18 +8,15 @@
 
       <div class="login-heading">
         <span class="eyebrow">Comece agora</span>
-
         <h1>Criar sua conta</h1>
-
         <p>
           Cadastre-se para começar a organizar suas encomendas e suas medidas.
         </p>
       </div>
 
-      <form @submit.prevent="register">
+      <form class="auth-form" @submit.prevent="register">
         <label>
           Nome
-
           <input
             v-model="name"
             type="text"
@@ -29,7 +27,6 @@
 
         <label>
           E-mail
-
           <input
             v-model="email"
             type="email"
@@ -40,7 +37,6 @@
 
         <label>
           Senha
-
           <input
             v-model="password"
             type="password"
@@ -57,15 +53,14 @@
           {{ success }}
         </div>
 
-        <button class="primary full" type="submit" :disabled="loading">
+        <button class="primary full auth-button" type="submit" :disabled="loading">
           {{ loading ? "Criando..." : "Criar conta" }}
         </button>
       </form>
 
       <div class="login-register">
         <span>Já possui uma conta?</span>
-
-        <RouterLink to="/login"> Entrar </RouterLink>
+        <RouterLink to="/login">Entrar</RouterLink>
       </div>
     </div>
   </div>
@@ -131,7 +126,64 @@ async function register() {
   margin: 0 auto;
 }
 
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #704d4c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #eacbd5;
+  border-radius: 12px;
+  background: #fffafb;
+  color: #704d4c;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input::placeholder {
+  color: #c4a5ae;
+}
+
+.auth-form input:focus {
+  border-color: #d58ba4;
+  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.13);
+}
+
+.auth-button {
+  margin-top: 4px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.auth-button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.auth-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 .login-register {
   margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .auth-brand-logo {
+    width: 150px;
+  }
 }
 </style>

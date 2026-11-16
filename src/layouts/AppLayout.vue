@@ -7,11 +7,9 @@
 
       <nav>
         <RouterLink to="/">Home</RouterLink>
-
+        <RouterLink to="/finance">Financeiro</RouterLink>
         <RouterLink to="/orders">Encomendas</RouterLink>
-
         <RouterLink to="/pieces/search">Peças</RouterLink>
-
         <RouterLink to="/profile">Perfil</RouterLink>
       </nav>
 
@@ -22,16 +20,11 @@
       <header class="topbar">
         <div>
           <span class="eyebrow">Meu Ateliê</span>
-
-          <h1>
-            {{ title }}
-          </h1>
+          <h1>{{ title }}</h1>
         </div>
 
         <div class="user-chip">
-          <span>
-            {{ auth.user?.name }}
-          </span>
+          <span>{{ auth.user?.name }}</span>
         </div>
       </header>
 
@@ -55,6 +48,10 @@ const auth = useAuthStore();
 const title = computed(() => {
   if (route.path === "/") {
     return "Visão geral";
+  }
+
+  if (route.path.startsWith("/finance")) {
+    return "Financeiro";
   }
 
   if (route.path.startsWith("/orders")) {
@@ -92,5 +89,19 @@ function logout() {
   max-width: 210px;
   height: auto;
   object-fit: contain;
+}
+
+/* Ajuste da logo no menu mobile */
+@media (max-width: 620px) {
+  .brand {
+    padding: 0;
+  }
+
+  .brand-logo {
+    width: 85px;
+    max-width: 85px;
+    max-height: 44px;
+    object-fit: contain;
+  }
 }
 </style>
