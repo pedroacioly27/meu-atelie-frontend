@@ -1,26 +1,26 @@
-import { ref, } from 'vue';
-import { useRouter, RouterLink, } from 'vue-router';
-import AppLayout from '../../layouts/AppLayout.vue';
-import { createOrder, } from '../../services/orders.service';
+import { ref } from "vue";
+import { useRouter, RouterLink } from "vue-router";
+import AppLayout from "../../layouts/AppLayout.vue";
+import { createOrder } from "../../services/orders.service";
 const router = useRouter();
-const clientName = ref('');
-const description = ref('');
-const error = ref('');
+const clientName = ref("");
+const description = ref("");
+const deliveryDate = ref("");
+const error = ref("");
 const loading = ref(false);
 async function submit() {
     loading.value = true;
-    error.value = '';
+    error.value = "";
     try {
         const order = await createOrder({
             clientName: clientName.value,
             description: description.value,
+            deliveryDate: deliveryDate.value || null,
         });
         router.push(`/orders/${order.id}`);
     }
     catch (e) {
-        error.value =
-            e.response?.data?.message ||
-                'Erro ao cadastrar.';
+        error.value = e.response?.data?.message || "Erro ao cadastrar.";
     }
     finally {
         loading.value = false;
@@ -78,11 +78,17 @@ __VLS_asFunctionalElement1(__VLS_intrinsics.input)({
 });
 (__VLS_ctx.clientName);
 __VLS_asFunctionalElement1(__VLS_intrinsics.label, __VLS_intrinsics.label)({});
-__VLS_asFunctionalElement1(__VLS_intrinsics.textarea)({
+__VLS_asFunctionalElement1(__VLS_intrinsics.textarea, __VLS_intrinsics.textarea)({
     value: (__VLS_ctx.description),
     rows: "4",
     placeholder: "Ex.: Aniversário, tema safari...",
 });
+__VLS_asFunctionalElement1(__VLS_intrinsics.label, __VLS_intrinsics.label)({});
+__VLS_asFunctionalElement1(__VLS_intrinsics.input)({
+    type: "date",
+});
+(__VLS_ctx.deliveryDate);
+__VLS_asFunctionalElement1(__VLS_intrinsics.small, __VLS_intrinsics.small)({});
 if (__VLS_ctx.error) {
     __VLS_asFunctionalElement1(__VLS_intrinsics.div, __VLS_intrinsics.div)({
         ...{ class: "alert" },
@@ -96,11 +102,9 @@ __VLS_asFunctionalElement1(__VLS_intrinsics.button, __VLS_intrinsics.button)({
 });
 /** @type {__VLS_StyleScopedClasses['primary']} */ ;
 /** @type {__VLS_StyleScopedClasses['full']} */ ;
-(__VLS_ctx.loading
-    ? 'Salvando...'
-    : 'Cadastrar encomenda');
+(__VLS_ctx.loading ? "Salvando..." : "Cadastrar encomenda");
 // @ts-ignore
-[submit, clientName, description, error, error, loading, loading,];
+[submit, clientName, description, deliveryDate, error, error, loading, loading,];
 var __VLS_3;
 // @ts-ignore
 [];

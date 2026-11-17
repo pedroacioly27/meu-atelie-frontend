@@ -22,16 +22,18 @@ const router = createRouter({
     },
 
     {
+      path: "/register",
+      component: RegisterView,
+    },
+
+    {
       path: "/",
       component: DashboardView,
       meta: {
         auth: true,
       },
     },
-    {
-      path: "/register",
-      component: RegisterView,
-    },
+
     {
       path: "/pieces/search",
       name: "piece-search",
@@ -68,6 +70,15 @@ const router = createRouter({
     {
       path: "/profile",
       component: ProfileView,
+      meta: {
+        auth: true,
+      },
+    },
+
+    {
+      path: "/finance",
+      name: "finance",
+      component: () => import("../views/finance/FinanceView.vue"),
       meta: {
         auth: true,
       },

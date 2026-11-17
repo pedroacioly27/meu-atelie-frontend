@@ -1,4 +1,4 @@
-# Biscuit Manager - Frontend
+# Meu Ateliê - Frontend
 
 Frontend Vue 3 + TypeScript para o sistema de gerenciamento de encomendas e medidas de biscuit.
 
