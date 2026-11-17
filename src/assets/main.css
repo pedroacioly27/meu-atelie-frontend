@@ -1,3 +1,8 @@
+
+/* =========================================
+   MEU ATELIÊ — TEMA CANDY
+========================================= */
+
 :root {
   font-family:
     "Nunito",
@@ -7,10 +12,41 @@
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
-  color: #46373d;
-  background: #fff8fa;
+
+  color: #604653;
+  background: #FFF7FA;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --pink: #E58EAD;
+  --pink-dark: #C96F94;
+  --pink-deep: #B96F89;
+  --pink-light: #FCEAF1;
+  --pink-soft: #FFF5F8;
+  --pink-border: #F2DCE5;
+
+  --text: #604653;
+  --text-dark: #503B47;
+  --text-muted: #9A7D8A;
+
+  --white: #FFFFFF;
+  --background: #FFF7FA;
+
+  --mint: #DDF4E7;
+  --mint-dark: #559B78;
+
+  --lavender: #EEE8FC;
+  --lavender-dark: #806AAE;
+
+  --peach: #FFF0D9;
+  --peach-dark: #A87939;
+
+  --danger: #D4778D;
+  --danger-light: #FFF0F3;
+
+  --shadow-soft: 0 5px 20px rgba(190, 112, 145, 0.055);
+  --shadow-hover: 0 10px 25px rgba(190, 112, 145, 0.11);
 }
 
 * {
@@ -23,12 +59,13 @@ html {
 
 body {
   margin: 0;
-  background: #fff8fa;
+  background: var(--background);
 }
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -36,35 +73,43 @@ button {
   cursor: pointer;
 }
 
-/* ================================
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================
    APP
-================================ */
+========================================= */
 
 .app-shell {
   min-height: 100vh;
   display: flex;
 }
 
-/* ================================
+/* =========================================
    SIDEBAR
-================================ */
+========================================= */
 
 .sidebar {
   width: 245px;
-  background: #fff1f5;
-  color: #46373d;
+  background: #FFF0F5;
+  color: var(--text);
   padding: 28px 20px;
   display: flex;
   flex-direction: column;
   position: fixed;
   inset: 0 auto 0 0;
-  border-right: 1px solid #f0dce3;
+  border-right: 1px solid var(--pink-border);
   z-index: 1000;
 }
 
-/* ================================
+/* =========================================
    BRAND
-================================ */
+========================================= */
 
 .brand {
   display: flex;
@@ -83,12 +128,12 @@ button {
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  background: #e9aebe;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #F0B7CA, #D987A6);
   color: white;
   font-size: 21px;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(190, 110, 135, 0.15);
+  box-shadow: 0 4px 12px rgba(190, 110, 145, 0.17);
 }
 
 .brand strong,
@@ -98,18 +143,19 @@ button {
 
 .brand strong {
   font-size: 16px;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
 }
 
 .brand small {
   font-size: 11px;
-  color: #a88f98;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
-/* ================================
+/* =========================================
    NAV
-================================ */
+========================================= */
 
 .sidebar nav {
   display: grid;
@@ -117,115 +163,128 @@ button {
 }
 
 .sidebar nav a {
-  color: #8e747d;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
   text-decoration: none;
   padding: 12px 14px;
-  border-radius: 10px;
-  transition: 0.15s ease;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
 .sidebar nav a.router-link-active,
 .sidebar nav a:hover {
-  background: #f7dfe6;
-  color: #a85d78;
+  background: #F9DCE8;
+  color: var(--pink-dark);
 }
 
-/* ================================
+.sidebar nav a:hover {
+  transform: translateX(2px);
+}
+
+/* =========================================
    LOGOUT
-================================ */
+========================================= */
 
 .logout {
   margin-top: auto;
   background: transparent;
   border: 0;
-  color: #9c838c;
+  color: var(--text-muted);
   text-align: left;
   padding: 12px 14px;
-  border-radius: 10px;
-  transition: 0.15s ease;
+  border-radius: 12px;
+  font-weight: 650;
+  transition: background 0.2s, color 0.2s;
 }
 
 .logout:hover {
-  background: #f7dfe6;
-  color: #a85d78;
+  background: #F9DCE8;
+  color: var(--pink-dark);
 }
 
-/* ================================
+/* =========================================
    MAIN
-================================ */
+========================================= */
 
 .main {
   margin-left: 245px;
   width: calc(100% - 245px);
+  min-width: 0;
 }
 
-/* ================================
+/* =========================================
    TOPBAR
-================================ */
+========================================= */
 
 .topbar {
-  height: 110px;
-  background: #ffffff;
-  border-bottom: 1px solid #f0dfe5;
-  padding: 25px 5%;
+  min-height: 100px;
+  background: var(--white);
+  border-bottom: 1px solid var(--pink-border);
+  padding: 23px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
 }
 
 .topbar h1 {
   margin: 4px 0 0;
   font-size: 25px;
-  color: #46373d;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-dark);
 }
 
-/* ================================
+/* =========================================
    USER CHIP
-================================ */
+========================================= */
 
 .user-chip {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
-  color: #5d4850;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .user-avatar {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
   display: grid;
   place-items: center;
-  background: #f5dce5;
-  color: #a85d78;
+  background: #FCEAF1;
+  color: var(--pink-dark);
   font-size: 14px;
   font-weight: 800;
-  border: 2px solid #f1d4df;
+  border: 2px solid #F2D4E0;
 }
 
-/* ================================
+/* =========================================
    CONTENT
-================================ */
+========================================= */
 
 .content {
-  max-width: 1150px;
+  max-width: 1250px;
   margin: auto;
-  padding: 42px 5%;
+  padding: 38px 5%;
 }
 
 .eyebrow {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #b46f89;
+  color: var(--pink-dark);
   font-weight: 800;
 }
 
-/* ================================
+/* =========================================
    HEADERS
-================================ */
+========================================= */
 
 .welcome,
 .page-actions,
@@ -239,27 +298,25 @@ button {
 .welcome h2,
 .page-actions h2,
 .detail-head h2 {
-  font-size: 31px;
+  font-size: 30px;
   margin: 6px 0;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .welcome p,
 .page-actions p,
 .detail-head p,
 .section-head p {
-  color: #a18c94;
+  color: var(--text-muted);
   margin: 0;
+  line-height: 1.5;
 }
 
-/* ================================
+/* =========================================
    ACTION BUTTON GROUPS
-================================ */
-
-/*
-  Mantém os botões separados quando
-  aparecem juntos em qualquer área.
-*/
+========================================= */
 
 .detail-head > div:last-child,
 .page-actions > div:last-child,
@@ -270,31 +327,40 @@ button {
   flex-wrap: wrap;
 }
 
-/* ================================
+/* =========================================
    BUTTONS
-================================ */
+========================================= */
 
 .primary {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  background: #d889a4;
+  gap: 7px;
+  background: linear-gradient(135deg, #E9A2BB, #D987A6);
   color: white;
   border: 0;
-  border-radius: 10px;
-  padding: 12px 18px;
+  border-radius: 12px;
+  padding: 12px 19px;
   text-decoration: none;
-  font-weight: 700;
-  transition: 0.15s ease;
+  font-weight: 750;
+  box-shadow: 0 4px 12px rgba(201, 111, 148, 0.15);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .primary:hover {
-  background: #c87592;
+  background: linear-gradient(135deg, #D987A6, #C96F94);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(201, 111, 148, 0.2);
+}
+
+.primary:active {
+  transform: scale(0.98);
 }
 
 .primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 .full {
@@ -305,22 +371,25 @@ button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  background: #fff;
-  color: #a85d78;
-  border: 1px solid #edcbd6;
-  border-radius: 9px;
-  padding: 10px 14px;
-  font-weight: 700;
-  transition: 0.15s ease;
+  gap: 7px;
+  background: var(--white);
+  color: var(--pink-dark);
+  border: 1px solid #EFCBD9;
+  border-radius: 11px;
+  padding: 10px 15px;
+  font-weight: 750;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .secondary:hover {
-  background: #fff1f5;
+  background: var(--pink-soft);
+  border-color: #E5A9BC;
+  transform: translateY(-1px);
 }
 
-/* ================================
+/* =========================================
    STATS
-================================ */
+========================================= */
 
 .stats {
   display: grid;
@@ -334,19 +403,20 @@ button {
 .order-card,
 .form-card,
 .piece-card {
-  background: #ffffff;
-  border: 1px solid #f0dfe5;
-  border-radius: 15px;
+  background: var(--white);
+  border: 1px solid var(--pink-border);
+  border-radius: 17px;
 }
 
 .stat {
   padding: 22px;
+  box-shadow: var(--shadow-soft);
 }
 
 .stat span,
 .stat small {
   display: block;
-  color: #a18c94;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -354,35 +424,44 @@ button {
   display: block;
   font-size: 28px;
   margin: 10px 0 5px;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
 }
 
-/* ================================
+/* =========================================
    SECTION
-================================ */
+========================================= */
 
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: end;
   margin: 25px 0 17px;
+  gap: 15px;
 }
 
 .section-head h2 {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   font-size: 20px;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .section-head a {
-  color: #a85d78;
+  color: var(--pink-dark);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 750;
+  transition: color 0.2s;
 }
 
-/* ================================
+.section-head a:hover {
+  color: #A94F77;
+}
+
+/* =========================================
    ORDER LIST
-================================ */
+========================================= */
 
 .order-list {
   display: grid;
@@ -396,20 +475,21 @@ button {
   text-decoration: none;
   color: inherit;
   margin-bottom: 9px;
-  transition: 0.15s ease;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .order-row:hover {
-  border-color: #e5b9c7;
-  transform: translateY(-1px);
+  border-color: #E5B9CB;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 
 .avatar {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: #f7dfe6;
-  color: #a85d78;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #FCEAF1, #F6DCE7);
+  color: var(--pink-dark);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -423,6 +503,7 @@ button {
 
 .order-row div {
   flex: 1;
+  min-width: 0;
 }
 
 .order-row strong,
@@ -430,44 +511,44 @@ button {
   display: block;
 }
 
+.order-row strong {
+  color: var(--text-dark);
+}
+
 .order-row small {
-  color: #a18c94;
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
 .count {
-  color: #a18c94;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
-/* ================================
+/* =========================================
    SEARCH
-================================ */
+========================================= */
 
 .search {
   margin: 30px 0 22px;
-  background: #ffffff;
-  border: 1px solid #eddae1;
-  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--pink-border);
+  border-radius: 13px;
   display: flex;
   align-items: center;
   padding: 0 15px;
-  box-shadow: 0 5px 20px rgba(180, 100, 125, 0.04);
-  transition: 0.15s ease;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/*
-  Quando o input estiver selecionado,
-  o efeito visual acontece na caixa inteira.
-*/
 .search:focus-within {
-  border-color: #d889a4;
-  box-shadow: 0 0 0 3px rgba(216, 137, 164, 0.12);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(229, 142, 173, 0.13);
 }
 
 .search span {
-  font-size: 25px;
-  color: #b9a1aa;
+  font-size: 23px;
+  color: #C6A9B5;
 }
 
 .search input {
@@ -476,21 +557,18 @@ button {
   padding: 15px;
   width: 100%;
   background: transparent;
+  box-shadow: none;
 }
 
-/*
-  Remove qualquer efeito próprio do input.
-  O efeito fica somente na .search.
-*/
 .search input:focus {
   border: 0;
   outline: 0;
   box-shadow: none;
 }
 
-/* ================================
+/* =========================================
    CARDS
-================================ */
+========================================= */
 
 .cards {
   display: grid;
@@ -502,14 +580,15 @@ button {
   padding: 20px;
   text-decoration: none;
   color: inherit;
-  transition: 0.15s ease;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   position: relative;
+  box-shadow: var(--shadow-soft);
 }
 
 .order-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(180, 100, 125, 0.08);
-  border-color: #e7bfcc;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #E7BFCC;
 }
 
 .order-card-link {
@@ -526,21 +605,21 @@ button {
 
 .id {
   font-size: 12px;
-  color: #aa969e;
+  color: var(--text-muted);
 }
 
 .order-card h3 {
   margin: 18px 0 5px;
-  color: #46373d;
+  color: var(--text-dark);
 }
 
 .order-card p {
-  color: #9d8991;
+  color: var(--text-muted);
   min-height: 40px;
 }
 
 .card-bottom {
-  border-top: 1px solid #f1e4e8;
+  border-top: 1px solid #F3E5EB;
   margin-top: 18px;
   padding-top: 15px;
   display: flex;
@@ -549,12 +628,12 @@ button {
 }
 
 .card-bottom b {
-  color: #a85d78;
+  color: var(--pink-dark);
 }
 
-/* ================================
+/* =========================================
    DELETE ORDER
-================================ */
+========================================= */
 
 .delete-order {
   position: absolute;
@@ -565,21 +644,19 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f0cbd6;
-  border-radius: 10px;
-  background: #fff7f9;
-  color: #d889a4;
-  transition: 0.15s ease;
+  border: 1px solid #F0CBD8;
+  border-radius: 11px;
+  background: #FFF7FA;
+  color: var(--pink-dark);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
   z-index: 5;
 }
 
 .delete-order:hover {
-  background: #fbe5ec;
-  border-color: #e9aebe;
+  background: #FCE5ED;
+  border-color: #E9AEBF;
   transform: scale(1.05);
 }
-
-/* Lixeira desenhada em CSS */
 
 .trash-icon {
   position: relative;
@@ -594,7 +671,7 @@ button {
   left: 3px;
   width: 11px;
   height: 3px;
-  background: #d889a4;
+  background: var(--pink-dark);
   border-radius: 2px;
 }
 
@@ -605,7 +682,7 @@ button {
   left: 3px;
   width: 5px;
   height: 2px;
-  background: #d889a4;
+  background: var(--pink-dark);
   border-radius: 2px;
 }
 
@@ -615,9 +692,9 @@ button {
   top: 6px;
   width: 11px;
   height: 12px;
-  background: #f1b9ca;
+  background: #F1B9CA;
   border-radius: 2px 2px 4px 4px;
-  border: 1px solid #d889a4;
+  border: 1px solid var(--pink-dark);
 }
 
 .trash-body::before,
@@ -627,7 +704,7 @@ button {
   top: 2px;
   width: 1px;
   height: 7px;
-  background: #d889a4;
+  background: var(--pink-dark);
   border-radius: 2px;
 }
 
@@ -639,25 +716,25 @@ button {
   right: 3px;
 }
 
-/* ================================
+/* =========================================
    EMPTY
-================================ */
+========================================= */
 
 .empty {
-  background: #ffffff;
-  border: 1px dashed #e5cbd4;
-  border-radius: 15px;
-  padding: 45px;
+  background: var(--white);
+  border: 1px dashed #EBCBD8;
+  border-radius: 16px;
+  padding: 35px;
   text-align: center;
-  color: #a18c94;
+  color: var(--text-muted);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-/* ================================
+/* =========================================
    FORM
-================================ */
+========================================= */
 
 .form-page {
   max-width: 650px;
@@ -666,24 +743,31 @@ button {
 
 .back {
   display: inline-block;
-  color: #a85d78;
+  color: var(--pink-dark);
   text-decoration: none;
   margin-bottom: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.back:hover {
+  color: #A94F77;
 }
 
 .form-card {
   padding: 32px;
+  box-shadow: var(--shadow-soft);
 }
 
 .form-card h2 {
   font-size: 27px;
   margin: 7px 0;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
 }
 
 .form-card > p {
-  color: #a18c94;
+  color: var(--text-muted);
   margin: 0 0 25px;
 }
 
@@ -694,62 +778,57 @@ form {
 
 label {
   font-size: 13px;
-  font-weight: 700;
-  color: #5e4b52;
+  font-weight: 750;
+  color: var(--text);
   display: grid;
   gap: 7px;
 }
 
 input,
-textarea {
-  border: 1px solid #e3d1d8;
-  border-radius: 9px;
+textarea,
+select {
+  border: 1px solid #EAD5DE;
+  border-radius: 11px;
   padding: 12px 13px;
   outline: none;
-  background: #ffffff;
-  color: #46373d;
-  transition: 0.15s ease;
+  background: var(--white);
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #bba8af;
+  color: #BBA8B3;
 }
 
 input:focus,
-textarea:focus {
-  border-color: #d889a4;
-  box-shadow: 0 0 0 3px rgba(216, 137, 164, 0.12);
+textarea:focus,
+select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(229, 142, 173, 0.13);
 }
 
-/*
-  A busca é uma exceção:
-  remove o foco individual do input.
-*/
 .search input:focus {
   border-color: transparent;
   box-shadow: none;
 }
 
 .alert {
-  background: #fbe9ed;
-  color: #a6536e;
-  border-radius: 8px;
-  padding: 11px;
+  background: #FFF0F3;
+  color: #B45F78;
+  border: 1px solid #F2D4DE;
+  border-radius: 11px;
+  padding: 12px;
   font-size: 13px;
 }
 
-/* ================================
+/* =========================================
    DETAILS
-================================ */
+========================================= */
 
 .details .detail-head {
   margin-bottom: 40px;
 }
-
-/*
-  Espaço entre os botões da encomenda
-*/
 
 .details .detail-head > div:last-child {
   display: flex;
@@ -759,22 +838,23 @@ textarea:focus {
 }
 
 .danger-outline {
-  border: 1px solid #e4b8c5;
-  background: #ffffff;
-  color: #b35d77;
-  border-radius: 9px;
+  border: 1px solid #E9B9C8;
+  background: var(--white);
+  color: #B45F78;
+  border-radius: 11px;
   padding: 10px 15px;
-  transition: 0.15s ease;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .danger-outline:hover {
-  background: #fff1f5;
-  border-color: #d99aae;
+  background: #FFF0F3;
+  border-color: #DFA0B4;
 }
 
-/* ================================
+/* =========================================
    PIECES
-================================ */
+========================================= */
 
 .piece-list {
   display: grid;
@@ -788,28 +868,23 @@ textarea:focus {
   justify-content: space-between;
   gap: 30px;
   position: relative;
+  box-shadow: var(--shadow-soft);
 }
 
 .piece-card h3 {
   margin: 6px 0 10px;
-  color: #46373d;
+  color: var(--text-dark);
   font-size: 20px;
 }
 
 .piece-card > span {
-  color: #a18c94;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
-/* ================================
+/* =========================================
    PIECE ACTIONS
-================================ */
-
-/*
-  Se existir uma div com os botões
-  "Editar peça" e "Excluir",
-  eles ficam separados.
-*/
+========================================= */
 
 .piece-card > div:last-child,
 .piece-actions {
@@ -818,10 +893,6 @@ textarea:focus {
   gap: 12px;
   flex-shrink: 0;
 }
-
-/* ================================
-   PESQUISA DE PEÇAS
-================================ */
 
 .piece-card > div:first-child {
   flex: 1;
@@ -842,18 +913,18 @@ textarea:focus {
 }
 
 .piece-client small {
-  color: #a18c94;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .piece-client strong {
-  color: #5d4850;
+  color: var(--text);
   font-size: 14px;
 }
 
-/* ================================
+/* =========================================
    PARTS
-================================ */
+========================================= */
 
 .parts {
   display: flex;
@@ -867,61 +938,40 @@ textarea:focus {
   gap: 8px;
 }
 
-/*
-  ITEM DA PARTE
-  Aqui aumentamos o espaço entre:
-  nome -> peso -> ações
-*/
-
 .part-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 28px;
-  padding: 11px 16px;
-  background: #fff7f9;
-  border: 1px solid #f2e0e6;
-  border-radius: 9px;
+  padding: 12px 16px;
+  background: #FFF7FA;
+  border: 1px solid #F2E0E8;
+  border-radius: 11px;
   font-size: 14px;
 }
 
-/*
-  Nome da parte
-*/
-
 .part-item > span {
-  color: #5d4850;
+  color: var(--text);
   flex: 1;
   min-width: 0;
   margin-right: 20px;
 }
 
-/*
-  Peso da parte
-  Fica visualmente separado
-  do nome.
-*/
-
 .part-item > strong {
-  color: #a85d78;
+  color: var(--pink-dark);
   white-space: nowrap;
   min-width: 70px;
   text-align: right;
   margin-left: 10px;
 }
 
-/* ================================
+/* =========================================
    PART ACTIONS
-================================ */
+========================================= */
 
 .part-actions {
   display: flex;
   align-items: center;
-
-  /*
-    Espaço entre Editar e Excluir
-  */
-
   gap: 16px;
   margin-left: 18px;
   flex-shrink: 0;
@@ -930,47 +980,33 @@ textarea:focus {
 .part-actions button {
   border: 0;
   background: transparent;
-  color: #a85d78;
+  color: var(--pink-dark);
   font-size: 13px;
-  font-weight: 700;
-
-  /*
-    Espaço interno dos botões
-  */
-
+  font-weight: 750;
   padding: 6px 9px;
-  border-radius: 7px;
-  transition: 0.15s ease;
-
-  /*
-    Evita que o texto fique colado
-  */
-
+  border-radius: 8px;
+  transition: background 0.2s;
   white-space: nowrap;
 }
 
 .part-actions button:hover {
-  background: #f7dfe6;
+  background: #FCEAF1;
 }
-
-/*
-  Caso os botões estejam diretamente
-  dentro do part-item sem .part-actions
-*/
 
 .part-item > button {
   margin-left: 8px;
 }
 
-/* ================================
+/* =========================================
    MODAL
-================================ */
+========================================= */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(70, 55, 61, 0.35);
-  backdrop-filter: blur(3px);
+  background: rgba(80, 53, 68, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -978,16 +1014,17 @@ textarea:focus {
 }
 
 .modal {
-  background: #ffffff;
-  border-radius: 15px;
+  background: var(--white);
+  border: 1px solid var(--pink-border);
+  border-radius: 20px;
   padding: 28px;
   width: min(450px, 100%);
-  box-shadow: 0 20px 60px rgba(70, 55, 61, 0.15);
+  box-shadow: 0 20px 60px rgba(100, 55, 75, 0.16);
 }
 
 .modal h2 {
   margin-top: 0;
-  color: #46373d;
+  color: var(--text-dark);
 }
 
 .modal-actions {
@@ -998,27 +1035,29 @@ textarea:focus {
 }
 
 .modal-actions button {
-  border: 1px solid #e3d1d8;
-  background: #ffffff;
-  color: #66535a;
-  border-radius: 9px;
+  border: 1px solid #EAD5DE;
+  background: var(--white);
+  color: var(--text);
+  border-radius: 11px;
   padding: 10px 15px;
+  font-weight: 700;
+  transition: background 0.2s;
 }
 
 .modal-actions button:hover {
-  background: #fff7f9;
+  background: var(--pink-soft);
 }
 
-/* ================================
+/* =========================================
    PROFILE
-================================ */
+========================================= */
 
 .profile-avatar {
   width: 75px;
   height: 75px;
   border-radius: 50%;
-  background: #f7dfe6;
-  color: #a85d78;
+  background: linear-gradient(145deg, #FCEAF1, #F1D9E5);
+  color: var(--pink-dark);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -1032,10 +1071,10 @@ textarea:focus {
 }
 
 .profile-data div {
-  background: #fff7f9;
-  border-radius: 10px;
+  background: #FFF7FA;
+  border-radius: 13px;
   padding: 14px;
-  border: 1px solid #f1e1e6;
+  border: 1px solid var(--pink-border);
 }
 
 .profile-data small,
@@ -1044,13 +1083,13 @@ textarea:focus {
 }
 
 .profile-data small {
-  color: #a18c94;
+  color: var(--text-muted);
   margin-bottom: 5px;
 }
 
-/* ================================
+/* =========================================
    LOGIN
-================================ */
+========================================= */
 
 .login-page {
   min-height: 100vh;
@@ -1058,16 +1097,18 @@ textarea:focus {
   place-items: center;
   padding: 25px;
   background:
-    radial-gradient(circle at top left, #fbe5ec 0, transparent 35%), #fff7f9;
+    radial-gradient(circle at top left, #FBE2EC 0, transparent 38%),
+    radial-gradient(circle at bottom right, #F0E5FA 0, transparent 38%),
+    #FFF7FA;
 }
 
 .login-card {
   width: min(450px, 100%);
-  background: #ffffff;
-  border: 1px solid #f0dfe5;
-  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--pink-border);
+  border-radius: 22px;
   padding: 42px;
-  box-shadow: 0 20px 60px rgba(150, 80, 105, 0.08);
+  box-shadow: 0 20px 60px rgba(150, 80, 105, 0.09);
 }
 
 .login-heading {
@@ -1078,18 +1119,34 @@ textarea:focus {
 .login-heading h1 {
   font-size: 27px;
   margin: 8px 0;
-  color: #46373d;
+  color: var(--text-dark);
+  font-weight: 800;
 }
 
 .login-heading p {
-  color: #a18c94;
+  color: var(--text-muted);
   line-height: 1.5;
   font-size: 14px;
 }
 
-/* ================================
+.login-register a {
+  color: var(--pink-dark);
+  font-weight: 750;
+}
+
+/* =========================================
+   FOCUS E ACESSIBILIDADE
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(201, 111, 148, 0.35);
+  outline-offset: 3px;
+}
+
+/* =========================================
    TABLET
-================================ */
+========================================= */
 
 @media (max-width: 850px) {
   .sidebar {
@@ -1131,13 +1188,11 @@ textarea:focus {
   }
 }
 
-/* ================================
+/* =========================================
    MOBILE
-================================ */
+========================================= */
 
 @media (max-width: 620px) {
-  /* NAV FIXA NO TOPO */
-
   .sidebar {
     position: fixed;
     top: 0;
@@ -1150,10 +1205,10 @@ textarea:focus {
     flex-direction: row;
     align-items: center;
     padding: 10px 12px;
-    background: #fff1f5;
+    background: #FFF0F5;
     border-right: 0;
-    border-bottom: 1px solid #efd9e1;
-    box-shadow: 0 4px 15px rgba(170, 90, 115, 0.06);
+    border-bottom: 1px solid var(--pink-border);
+    box-shadow: 0 4px 15px rgba(170, 90, 115, 0.07);
   }
 
   /* LOGO */
@@ -1167,7 +1222,7 @@ textarea:focus {
   .sidebar .brand-mark {
     width: 34px;
     height: 34px;
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 17px;
   }
 
@@ -1202,23 +1257,19 @@ textarea:focus {
     padding: 8px 10px;
     width: auto;
     height: auto;
-    border-radius: 9px;
-    color: #8e747d;
+    border-radius: 10px;
+    color: var(--text-muted);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 650;
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .sidebar nav a.router-link-active {
-    background: #f7dfe6;
-    color: #a85d78;
-  }
-
+  .sidebar nav a.router-link-active,
   .sidebar nav a:hover {
-    background: #f7dfe6;
-    color: #a85d78;
+    background: #F9DCE8;
+    color: var(--pink-dark);
   }
 
   /* LOGOUT */
@@ -1254,9 +1305,9 @@ textarea:focus {
   /* TOPBAR */
 
   .topbar {
-    height: 75px;
+    min-height: 75px;
     padding: 15px 5%;
-    background: #ffffff;
+    background: var(--white);
   }
 
   .topbar h1 {
@@ -1293,10 +1344,6 @@ textarea:focus {
   .detail-head h2 {
     font-size: 26px;
   }
-
-  /*
-    Botões da encomenda no mobile
-  */
 
   .detail-head > div:last-child,
   .page-actions > div:last-child {
@@ -1338,10 +1385,6 @@ textarea:focus {
     margin-bottom: 8px;
   }
 
-  /*
-    Botões da peça
-  */
-
   .piece-card > div:last-child,
   .piece-actions {
     width: 100%;
@@ -1352,7 +1395,7 @@ textarea:focus {
   .piece-client {
     min-width: 0;
     padding-top: 13px;
-    border-top: 1px solid #f1e4e8;
+    border-top: 1px solid #F1E4E8;
   }
 
   /* PARTES */
@@ -1362,11 +1405,6 @@ textarea:focus {
     flex-wrap: wrap;
   }
 
-  /*
-    Nome e peso continuam separados
-    no celular
-  */
-
   .part-item > span {
     margin-right: 10px;
   }
@@ -1375,15 +1413,11 @@ textarea:focus {
     margin-left: 5px;
   }
 
-  /*
-    Ações da parte
-  */
-
   .part-actions {
     width: 100%;
     margin-left: 0;
     padding-top: 8px;
-    border-top: 1px solid #f1e4e8;
+    border-top: 1px solid #F1E4E8;
     justify-content: flex-end;
     gap: 14px;
   }
@@ -1422,156 +1456,5 @@ textarea:focus {
 
   .modal-actions button {
     width: 100%;
-  }
-}
-
-
-/* =========================================
-   MEU ATELIÊ - TEMA ROSA ROSÉ
-========================================= */
-
-:root {
-  --color-pink: #E5A9BC;
-  --color-pink-dark: #B96F89;
-  --color-pink-light: #F1D9E1;
-  --color-pink-soft: #F9EDF1;
-  --color-pink-bg: #F9EDF1;
-
-  --color-cream: #FFF8F2;
-  --color-brown: #704D4C;
-  --color-brown-light: #987777;
-  --color-yellow: #E9C58B;
-
-  --color-text: #60494A;
-  --color-muted: #A58D8E;
-  --color-border: #EACBD5;
-}
-
-/* Fundo geral */
-body {
-  background: #F9EDF1;
-}
-
-/* Menu lateral */
-.sidebar {
-  background: #F1D9E1;
-  border-right-color: #EACBD5;
-}
-
-.sidebar nav a {
-  color: #987777;
-}
-
-.sidebar nav a.router-link-active,
-.sidebar nav a:hover {
-  background: #E5A9BC;
-  color: #704D4C;
-}
-
-.logout:hover {
-  background: #E5A9BC;
-  color: #704D4C;
-}
-
-/* Cabeçalho */
-.topbar {
-  background: #FFFAFB;
-  border-bottom-color: #EACBD5;
-}
-
-/* Botões */
-.primary {
-  background: #D58BA4;
-}
-
-.primary:hover {
-  background: #B96F89;
-}
-
-.secondary {
-  background: #FFFAFB;
-  border-color: #E5A9BC;
-  color: #B96F89;
-}
-
-.secondary:hover {
-  background: #F9EDF1;
-}
-
-/* Cards e painéis */
-.stat,
-.order-row,
-.order-card,
-.form-card,
-.piece-card,
-.empty,
-.modal {
-  background: #FFFAFB;
-  border-color: #EACBD5;
-}
-
-/* Textos de destaque */
-.section-head a,
-.back,
-.card-bottom b,
-.part-item > strong,
-.part-actions button {
-  color: #B96F89;
-}
-
-/* Avatares */
-.avatar,
-.profile-avatar {
-  background: #F1D9E1;
-  color: #704D4C;
-}
-
-/* Campos de pesquisa */
-.search {
-  border-color: #E5A9BC;
-  background: #FFFAFB;
-}
-
-.search:focus-within {
-  border-color: #D58BA4;
-  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.15);
-}
-
-/* Inputs e áreas de texto */
-input,
-textarea {
-  background: #FFFAFB;
-  border-color: #EACBD5;
-}
-
-input:focus,
-textarea:focus {
-  border-color: #D58BA4;
-  box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.14);
-}
-
-/* Login e cadastro */
-.login-page {
-  background:
-    radial-gradient(circle at top left, #EFCBD7 0, transparent 40%),
-    radial-gradient(circle at bottom right, #F1D9E1 0, transparent 40%),
-    #F9EDF1;
-}
-
-.login-card {
-  background: #FFFAFB;
-  border-color: #E5A9BC;
-  box-shadow: 0 20px 60px rgba(150, 95, 110, 0.10);
-}
-
-.login-register a {
-  color: #B96F89;
-}
-
-/* Responsividade */
-@media (max-width: 620px) {
-  .sidebar {
-    background: #F1D9E1;
-    border-bottom-color: #EACBD5;
   }
 }

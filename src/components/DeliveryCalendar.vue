@@ -1,5 +1,6 @@
+
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
 import {
   addMonths,
@@ -9,6 +10,7 @@ import {
   format,
   isSameDay,
   isSameMonth,
+  parseISO,
   startOfMonth,
   startOfWeek,
   subMonths,
@@ -20,14 +22,18 @@ import type { Order } from "../types";
 
 const props = defineProps<{
   deliveryOrders: Pick<Order, "id" | "deliveryDate" | "status">[];
+  month: string;
+  selectedDate: string;
 }>();
 
 const emit = defineEmits<{
+  "update:month": [month: string];
   selectDate: [date: string];
 }>();
 
-const currentMonth = ref(new Date());
-const selectedDate = ref(format(new Date(), "yyyy-MM-dd"));
+const currentMonth = computed(() => {
+  return parseISO(`${props.month}-01`);
+});
 
 const monthLabel = computed(() =>
   format(currentMonth.value, "MMMM yyyy", { locale: ptBR }),
@@ -48,20 +54,23 @@ const days = computed(() => {
 const weekDays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 function selectDay(day: Date) {
-  selectedDate.value = format(day, "yyyy-MM-dd");
-  emit("selectDate", selectedDate.value);
+  emit("selectDate", format(day, "yyyy-MM-dd"));
 }
 
 function previousMonth() {
-  currentMonth.value = subMonths(currentMonth.value, 1);
+  const previous = subMonths(currentMonth.value, 1);
+
+  emit("update:month", format(previous, "yyyy-MM"));
 }
 
 function nextMonth() {
-  currentMonth.value = addMonths(currentMonth.value, 1);
+  const next = addMonths(currentMonth.value, 1);
+
+  emit("update:month", format(next, "yyyy-MM"));
 }
 
 function isSelected(day: Date) {
-  return selectedDate.value === format(day, "yyyy-MM-dd");
+  return props.selectedDate === format(day, "yyyy-MM-dd");
 }
 
 function isToday(day: Date) {
@@ -72,7 +81,6 @@ function belongsToCurrentMonth(day: Date) {
   return isSameMonth(day, currentMonth.value);
 }
 
-// Retorna todas as encomendas previstas para o dia.
 function getDayOrders(day: Date) {
   const date = format(day, "yyyy-MM-dd");
 
@@ -81,14 +89,12 @@ function getDayOrders(day: Date) {
   );
 }
 
-// Define a cor de cada bolinha conforme o status.
 function getDotClass(status: Order["status"]) {
   return status === "COMPLETED"
     ? "dot-completed"
     : "dot-active";
 }
 
-// Texto acessível para o dia.
 function getDayLabel(day: Date) {
   const dayOrders = getDayOrders(day);
 
@@ -160,7 +166,7 @@ function getDayLabel(day: Date) {
             :key="order.id"
             class="delivery-dot"
             :class="getDotClass(order.status)"
-          />
+          ></span>
         </span>
       </button>
     </div>

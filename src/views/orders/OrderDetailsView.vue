@@ -1,13 +1,15 @@
+
 <template>
   <AppLayout>
     <div v-if="order" class="details">
       <RouterLink to="/orders" class="back">
-        ← Voltar para encomendas
+        <span>←</span>
+        Voltar para encomendas
       </RouterLink>
 
       <!-- CABEÇALHO DA ENCOMENDA -->
-      <div class="detail-head">
-        <div>
+      <section class="detail-head">
+        <div class="detail-main">
           <span class="eyebrow">
             Encomenda #{{ String(order.orderNumber).padStart(4, "0") }}
           </span>
@@ -16,44 +18,57 @@
 
           <p>{{ order.description || "Sem descrição" }}</p>
 
-          <p class="delivery-date">
-            <strong>Data de entrega:</strong>
-            {{
-              order.deliveryDate
-                ? order.deliveryDate.split("-").reverse().join("/")
-                : "Não definida"
-            }}
-          </p>
+          <div class="delivery-date">
+            <span class="delivery-symbol">♡</span>
+            <span>Data de entrega:</span>
+            <strong>
+              {{
+                order.deliveryDate
+                  ? order.deliveryDate.split("-").reverse().join("/")
+                  : "Não definida"
+              }}
+            </strong>
+          </div>
         </div>
 
         <div class="action-group">
-          <button class="secondary" @click="openEditOrder">Editar</button>
+          <button class="secondary" @click="openEditOrder">
+            <span>✎</span>
+            Editar
+          </button>
 
-          <button class="danger-outline" @click="removeOrder">Excluir</button>
+          <button class="danger-outline" @click="removeOrder">
+            <span>×</span>
+            Excluir
+          </button>
         </div>
-      </div>
+      </section>
 
       <!-- RESUMO FINANCEIRO -->
       <section class="finance-section">
         <div class="section-head">
           <div>
+            <span class="section-eyebrow">Acompanhamento</span>
             <h2>Financeiro da encomenda</h2>
             <p>Valores e pagamentos desta encomenda.</p>
           </div>
 
           <button class="secondary" @click="openEditFinance">
+            <span>✎</span>
             Editar valores
           </button>
         </div>
 
         <div class="finance-cards">
           <article class="finance-card">
-            <span>Valor total</span>
+            <span class="finance-card-icon">♡</span>
+            <span class="finance-label">Valor total</span>
             <strong>{{ formatCurrency(order.totalAmount) }}</strong>
           </article>
 
           <article class="finance-card">
-            <span>Valor pago</span>
+            <span class="finance-card-icon">✿</span>
+            <span class="finance-label">Valor pago</span>
             <strong>{{ formatCurrency(order.paidAmount) }}</strong>
           </article>
 
@@ -67,7 +82,8 @@
                 : 'finance-unknown'
             "
           >
-            <span>Saldo restante</span>
+            <span class="finance-card-icon">♡</span>
+            <span class="finance-label">Saldo restante</span>
 
             <strong>{{ formatCurrency(remainingAmount) }}</strong>
 
@@ -77,93 +93,123 @@
               }}
             </small>
 
-            <small v-else> Informe o valor total para calcular o saldo. </small>
+            <small v-else>Informe o valor total para calcular o saldo.</small>
           </article>
         </div>
       </section>
 
       <!-- PEÇAS -->
-      <div class="section-head">
-        <div>
-          <h2>Peças</h2>
-          <p>Modelos utilizados nesta encomenda.</p>
+      <section class="pieces-section">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Produção</span>
+            <h2>Peças</h2>
+            <p>Modelos utilizados nesta encomenda.</p>
+          </div>
+
+          <button class="primary" @click="openCreatePiece">
+            <span>+</span>
+            Adicionar peça
+          </button>
         </div>
 
-        <button class="primary" @click="openCreatePiece">
-          + Adicionar peça
-        </button>
-      </div>
+        <!-- NENHUMA PEÇA -->
+        <div v-if="!order.pieces?.length" class="empty">
+          <div class="empty-icon">♡</div>
+          <strong>Nenhuma peça cadastrada</strong>
+          <span>Adicione a primeira peça desta encomenda para começar.</span>
+        </div>
 
-      <!-- NENHUMA PEÇA -->
-      <div v-if="!order.pieces?.length" class="empty">
-        Nenhuma peça cadastrada nesta encomenda.
-      </div>
+        <!-- LISTA DE PEÇAS -->
+        <div v-else class="piece-list">
+          <article
+            v-for="piece in order.pieces"
+            :key="piece.id"
+            class="piece-card"
+          >
+            <div class="piece-info">
+              <div class="piece-heading">
+                <div>
+                  <span class="piece-number">Peça #{{ piece.id }}</span>
+                  <h3>{{ piece.name }}</h3>
+                </div>
 
-      <!-- LISTA DE PEÇAS -->
-      <div v-else class="piece-list">
-        <div v-for="piece in order.pieces" :key="piece.id" class="piece-card">
-          <div class="piece-info">
-            <span class="eyebrow">Peça #{{ piece.id }}</span>
+                <div class="piece-actions">
+                  <button
+                    class="small-button"
+                    @click="openEditPiece(piece.id, piece.name)"
+                  >
+                    Editar peça
+                  </button>
 
-            <h3>{{ piece.name }}</h3>
-
-            <!-- PARTES -->
-            <div class="parts">
-              <span class="eyebrow">
-                {{ piece.parts?.length ?? 0 }} partes
-              </span>
-
-              <div v-if="piece.parts?.length" class="parts-list">
-                <div
-                  v-for="part in piece.parts"
-                  :key="part.id"
-                  class="part-item"
-                >
-                  <div class="part-info">
-                    <span>{{ part.name }}: </span>
-                    <strong>{{ part.weight }}g</strong>
-                  </div>
-
-                  <div class="part-actions">
-                    <button
-                      class="small-button"
-                      @click="
-                        openEditPart(part.id, part.name, part.weight, piece.id)
-                      "
-                    >
-                      Editar
-                    </button>
-
-                    <button class="small-danger" @click="removePart(part.id)">
-                      Excluir
-                    </button>
-                  </div>
+                  <button
+                    class="small-danger"
+                    @click="removePiece(piece.id)"
+                  >
+                    Excluir
+                  </button>
                 </div>
               </div>
 
-              <span v-else>Nenhuma parte cadastrada.</span>
+              <!-- PARTES -->
+              <div class="parts">
+                <div class="parts-heading">
+                  <div>
+                    <span class="section-eyebrow">
+                      Componentes da peça
+                    </span>
+                    <h4>
+                      {{ piece.parts?.length ?? 0 }}
+                      {{ piece.parts?.length === 1 ? "parte" : "partes" }}
+                    </h4>
+                  </div>
+                </div>
 
-              <button class="secondary" @click="openCreatePart(piece.id)">
-                + Adicionar parte
-              </button>
+                <div v-if="piece.parts?.length" class="parts-list">
+                  <div
+                    v-for="part in piece.parts"
+                    :key="part.id"
+                    class="part-item"
+                  >
+                    <div class="part-info">
+                      <span class="part-dot"></span>
+                      <span>{{ part.name }}</span>
+                      <strong>{{ part.weight }}g</strong>
+                    </div>
+
+                    <div class="part-actions">
+                      <button
+                        class="small-button"
+                        @click="
+                          openEditPart(part.id, part.name, part.weight, piece.id)
+                        "
+                      >
+                        Editar
+                      </button>
+
+                      <button
+                        class="small-danger"
+                        @click="removePart(part.id)"
+                      >
+                        Excluir
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div v-else class="no-parts">
+                  Nenhuma parte cadastrada nesta peça.
+                </div>
+
+                <button class="add-part-button" @click="openCreatePart(piece.id)">
+                  <span>+</span>
+                  Adicionar parte
+                </button>
+              </div>
             </div>
-          </div>
-
-          <!-- AÇÕES DA PEÇA -->
-          <div class="piece-actions">
-            <button
-              class="secondary"
-              @click="openEditPiece(piece.id, piece.name)"
-            >
-              Editar peça
-            </button>
-
-            <button class="danger-outline" @click="removePiece(piece.id)">
-              Excluir
-            </button>
-          </div>
+          </article>
         </div>
-      </div>
+      </section>
 
       <!-- MODAL EDITAR DADOS DA ENCOMENDA -->
       <div
@@ -177,7 +223,22 @@
           aria-modal="true"
           aria-labelledby="edit-order-title"
         >
-          <h2 id="edit-order-title">Editar encomenda</h2>
+          <div class="modal-heading">
+            <div>
+              <span class="section-eyebrow">Informações</span>
+              <h2 id="edit-order-title">Editar encomenda</h2>
+            </div>
+
+            <button
+              class="modal-close"
+              type="button"
+              aria-label="Fechar"
+              :disabled="savingOrder"
+              @click="closeOrderModal"
+            >
+              ×
+            </button>
+          </div>
 
           <form @submit.prevent="updateOrderData">
             <label>
@@ -212,7 +273,6 @@
               </small>
             </label>
 
-            <!-- STATUS DA ENCOMENDA -->
             <label>
               Status da encomenda
 
@@ -222,7 +282,7 @@
                 <option value="COMPLETED">Concluída</option>
               </select>
 
-              <small> Selecione a situação atual da encomenda. </small>
+              <small>Selecione a situação atual da encomenda.</small>
             </label>
 
             <p v-if="orderError" class="alert">
@@ -263,7 +323,22 @@
           aria-modal="true"
           aria-labelledby="edit-finance-title"
         >
-          <h2 id="edit-finance-title">Editar valores</h2>
+          <div class="modal-heading">
+            <div>
+              <span class="section-eyebrow">Financeiro</span>
+              <h2 id="edit-finance-title">Editar valores</h2>
+            </div>
+
+            <button
+              class="modal-close"
+              type="button"
+              aria-label="Fechar"
+              :disabled="savingFinancial"
+              @click="closeFinanceModal"
+            >
+              ×
+            </button>
+          </div>
 
           <p class="finance-modal-description">
             Atualize o valor da encomenda e os pagamentos recebidos.
@@ -294,7 +369,7 @@
                 placeholder="Ex.: 50.00"
               />
 
-              <small> Se ainda não houve pagamento, informe 0. </small>
+              <small>Se ainda não houve pagamento, informe 0.</small>
             </label>
 
             <div
@@ -339,89 +414,147 @@
       </div>
 
       <!-- MODAL PEÇA -->
-      <div v-if="showPieceModal" class="modal-backdrop">
-        <div class="modal">
-          <h2>
-            {{ editingPieceId ? "Editar peça" : "Adicionar peça" }}
-          </h2>
-
-          <label>
-            Nome da peça
-
-            <input
-              v-model="pieceName"
-              type="text"
-              placeholder="Ex.: Leão Safari"
-            />
-          </label>
-
-          <div class="modal-actions">
-            <button class="secondary" @click="showPieceModal = false">
-              Cancelar
-            </button>
+      <div
+        v-if="showPieceModal"
+        class="modal-backdrop"
+        @click.self="showPieceModal = false"
+      >
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-heading">
+            <div>
+              <span class="section-eyebrow">Produção</span>
+              <h2>
+                {{ editingPieceId ? "Editar peça" : "Adicionar peça" }}
+              </h2>
+            </div>
 
             <button
-              class="primary"
-              :disabled="savingPiece || !pieceName.trim()"
-              @click="savePiece"
+              class="modal-close"
+              type="button"
+              aria-label="Fechar"
+              @click="showPieceModal = false"
             >
-              {{ savingPiece ? "Salvando..." : "Salvar" }}
+              ×
             </button>
           </div>
 
-          <p v-if="pieceError" class="alert">
-            {{ pieceError }}
-          </p>
+          <form @submit.prevent="savePiece">
+            <label>
+              Nome da peça
+
+              <input
+                v-model="pieceName"
+                type="text"
+                placeholder="Ex.: Leão Safari"
+                required
+              />
+            </label>
+
+            <p v-if="pieceError" class="alert">
+              {{ pieceError }}
+            </p>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="secondary"
+                @click="showPieceModal = false"
+              >
+                Cancelar
+              </button>
+
+              <button
+                class="primary"
+                type="submit"
+                :disabled="savingPiece || !pieceName.trim()"
+              >
+                {{ savingPiece ? "Salvando..." : "Salvar" }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
       <!-- MODAL PARTE -->
-      <div v-if="showPartModal" class="modal-backdrop">
-        <div class="modal">
-          <h2>
-            {{ editingPartId ? "Editar parte" : "Adicionar parte" }}
-          </h2>
-
-          <label>
-            Nome da parte
-
-            <input v-model="partName" type="text" placeholder="Ex.: Cabeça" />
-          </label>
-
-          <label>
-            Peso
-
-            <input
-              v-model.number="partWeight"
-              type="number"
-              min="0"
-              step="0.01"
-              placeholder="Ex.: 19"
-            />
-          </label>
-
-          <div class="modal-actions">
-            <button class="secondary" @click="showPartModal = false">
-              Cancelar
-            </button>
+      <div
+        v-if="showPartModal"
+        class="modal-backdrop"
+        @click.self="showPartModal = false"
+      >
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-heading">
+            <div>
+              <span class="section-eyebrow">Componentes</span>
+              <h2>
+                {{ editingPartId ? "Editar parte" : "Adicionar parte" }}
+              </h2>
+            </div>
 
             <button
-              class="primary"
-              :disabled="savingPart || !partName.trim() || partWeight === null"
-              @click="savePart"
+              class="modal-close"
+              type="button"
+              aria-label="Fechar"
+              @click="showPartModal = false"
             >
-              {{ savingPart ? "Salvando..." : "Salvar" }}
+              ×
             </button>
           </div>
 
-          <p v-if="partError" class="alert">
-            {{ partError }}
-          </p>
+          <form @submit.prevent="savePart">
+            <label>
+              Nome da parte
+
+              <input
+                v-model="partName"
+                type="text"
+                placeholder="Ex.: Cabeça"
+                required
+              />
+            </label>
+
+            <label>
+              Peso
+
+              <input
+                v-model.number="partWeight"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Ex.: 19"
+                required
+              />
+            </label>
+
+            <p v-if="partError" class="alert">
+              {{ partError }}
+            </p>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="secondary"
+                @click="showPartModal = false"
+              >
+                Cancelar
+              </button>
+
+              <button
+                class="primary"
+                type="submit"
+                :disabled="savingPart || !partName.trim() || partWeight === null"
+              >
+                {{ savingPart ? "Salvando..." : "Salvar" }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
 
-    <div v-else class="empty">Carregando...</div>
+    <div v-else class="empty loading-state">
+      <span class="loading-decoration">✿</span>
+      Carregando encomenda...
+    </div>
   </AppLayout>
 </template>
 
@@ -895,7 +1028,7 @@ async function removePart(partId: number) {
   flex-direction: column;
   gap: 24px;
   padding-bottom: 32px;
-  color: #704d4c;
+  color: var(--text, #704D4C);
 }
 
 /* VOLTAR */
@@ -903,17 +1036,26 @@ async function removePart(partId: number) {
 .back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   width: fit-content;
-  color: #b96f89;
-  font-size: 0.9rem;
-  font-weight: 600;
+  color: var(--pink-dark, #B96F89);
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
   transition: color 0.2s;
 }
 
+.back span {
+  font-size: 1.15rem;
+  transition: transform 0.2s;
+}
+
 .back:hover {
-  color: #96566f;
+  color: var(--pink-deep, #92536B);
+}
+
+.back:hover span {
+  transform: translateX(-3px);
 }
 
 /* CABEÇALHO */
@@ -923,51 +1065,66 @@ async function removePart(partId: number) {
   justify-content: space-between;
   align-items: flex-start;
   gap: 24px;
-  padding: 28px;
-  border: 1px solid #eacbd5;
-  border-radius: 20px;
-  background: #fffbfc;
-  box-shadow: 0 4px 14px rgba(185, 111, 137, 0.06);
+  padding: 27px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 21px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 4px 14px rgba(185, 111, 137, 0.055);
 }
 
-.eyebrow {
+.detail-main {
+  min-width: 0;
+}
+
+.eyebrow,
+.section-eyebrow {
   display: inline-block;
   margin-bottom: 8px;
-  color: #b96f89;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  color: var(--pink-dark, #B96F89);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .detail-head h2 {
   margin: 0;
-  color: #704d4c;
+  color: var(--text, #704D4C);
   font-size: 1.7rem;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .detail-head p {
   margin: 8px 0 0;
-  color: #927b7b;
-  font-size: 0.95rem;
+  color: var(--text-muted, #987777);
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
-.detail-head .delivery-date {
+.delivery-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 18px;
-  color: #704d4c;
-  font-size: 0.9rem;
+  color: var(--text-muted, #987777);
+  font-size: 0.86rem;
+}
+
+.delivery-symbol {
+  color: var(--pink-dark, #B96F89);
 }
 
 .delivery-date strong {
-  color: #9a6478;
+  color: var(--pink-dark, #9A6478);
+  font-weight: 750;
 }
 
 .action-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
 /* BOTÕES */
@@ -980,53 +1137,54 @@ async function removePart(partId: number) {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 40px;
   padding: 9px 16px;
-  border-radius: 11px;
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    color 0.2s,
-    transform 0.2s;
+  transition: all 0.2s ease;
 }
 
 .primary {
-  border: 1px solid #d58ba4;
-  background: #d58ba4;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--pink, #D58BA4), var(--pink-dark, #B96F89));
   color: #fff;
+  box-shadow: 0 4px 11px rgba(185, 111, 137, 0.17);
 }
 
 .primary:hover:not(:disabled) {
-  border-color: #b96f89;
-  background: #b96f89;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(185, 111, 137, 0.24);
+}
+
+.primary span {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .secondary {
-  border: 1px solid #eacbd5;
-  background: #fff7f9;
-  color: #a7637e;
+  border: 1px solid var(--border, #EACBD5);
+  background: var(--surface, #FFFAFB);
+  color: var(--pink-dark, #A7637E);
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: #dba3b7;
-  background: #f9e8ee;
+  border-color: var(--pink, #D58BA4);
+  background: var(--pink-light, #F9E5EC);
 }
 
 .danger-outline {
-  border: 1px solid #edc4c4;
-  background: #fffafa;
-  color: #bd7474;
+  border: 1px solid #EDC4C4;
+  background: #FFFAFA;
+  color: #BD7474;
 }
 
-.danger-outline:hover {
-  border-color: #d99b9b;
-  background: #fff0f0;
+.danger-outline:hover:not(:disabled) {
+  border-color: #D99B9B;
+  background: #FFF0F0;
 }
 
 .primary:disabled,
@@ -1045,30 +1203,35 @@ async function removePart(partId: number) {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 17px;
 }
 
 .section-head h2 {
   margin: 0;
-  color: #704d4c;
+  color: var(--text, #704D4C);
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .section-head p {
   margin: 5px 0 0;
-  color: #a18a8a;
-  font-size: 0.88rem;
+  color: var(--text-muted, #987777);
+  font-size: 0.85rem;
+}
+
+.section-eyebrow {
+  margin-bottom: 5px;
+  font-size: 0.65rem;
 }
 
 /* FINANCEIRO */
 
 .finance-section {
-  margin: 0;
-  padding: 24px;
-  border: 1px solid #eacbd5;
-  border-radius: 18px;
-  background: #fffafb;
+  padding: 23px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 20px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 3px 12px rgba(150, 95, 110, 0.04);
 }
 
 .finance-section .section-head {
@@ -1078,69 +1241,99 @@ async function removePart(partId: number) {
 .finance-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 15px;
 }
 
 .finance-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
-  padding: 20px;
-  border: 1px solid #efdce2;
-  border-radius: 15px;
-  background: #fff5f8;
+  padding: 19px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 16px;
+  background: var(--pink-bg, #FDF6F8);
 }
 
-.finance-card > span {
-  color: #987b83;
-  font-size: 0.88rem;
-  font-weight: 500;
+.finance-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 3px;
+  border-radius: 11px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #B96F89);
+  font-size: 1rem;
+}
+
+.finance-label {
+  color: var(--text-muted, #987777);
+  font-size: 0.83rem;
+  font-weight: 600;
 }
 
 .finance-card strong {
-  color: #704d4c;
-  font-size: 1.35rem;
-  font-weight: 700;
   overflow-wrap: anywhere;
+  color: var(--text, #704D4C);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .finance-card small {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   line-height: 1.4;
 }
 
 .finance-pending {
-  border-color: #eacbd5;
-  background: #fdf0f4;
+  border-color: #EACBD5;
+  background: #FDF0F4;
+}
+
+.finance-pending .finance-card-icon {
+  background: #F9E0E8;
+  color: #B96F89;
 }
 
 .finance-pending strong,
 .finance-pending small {
-  color: #b96f89;
+  color: #B96F89;
 }
 
 .finance-paid {
-  border-color: #cde5d6;
-  background: #f0f8f2;
+  border-color: #CDE5D6;
+  background: #F0F8F2;
+}
+
+.finance-paid .finance-card-icon {
+  background: #E0F0E4;
+  color: #56866A;
 }
 
 .finance-paid strong,
 .finance-paid small {
-  color: #56866a;
+  color: #56866A;
 }
 
 .finance-unknown {
-  border-color: #e9dce0;
-  background: #faf5f6;
+  border-color: #E9DCE0;
+  background: #FAF5F6;
 }
 
 .finance-unknown strong,
 .finance-unknown small {
-  color: #927b7b;
+  color: var(--text-muted, #927B7B);
 }
 
 /* PEÇAS */
+
+.pieces-section {
+  display: flex;
+  flex-direction: column;
+}
 
 .piece-list {
   display: flex;
@@ -1154,18 +1347,16 @@ async function removePart(partId: number) {
   align-items: flex-start;
   gap: 24px;
   padding: 22px;
-  border: 1px solid #eacbd5;
-  border-radius: 17px;
-  background: #fffbfc;
-  box-shadow: 0 3px 12px rgba(185, 111, 137, 0.05);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 19px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 3px 12px rgba(185, 111, 137, 0.045);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .piece-card:hover {
-  border-color: #ddb0bf;
-  box-shadow: 0 5px 16px rgba(185, 111, 137, 0.09);
+  border-color: #DDB0BF;
+  box-shadow: 0 6px 17px rgba(185, 111, 137, 0.085);
 }
 
 .piece-info {
@@ -1173,11 +1364,29 @@ async function removePart(partId: number) {
   min-width: 0;
 }
 
+.piece-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.piece-number {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--pink-dark, #B96F89);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
 .piece-info h3 {
-  margin: 0 0 18px;
-  color: #704d4c;
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin: 0;
+  color: var(--text, #704D4C);
+  font-size: 1.12rem;
+  font-weight: 800;
 }
 
 .piece-actions {
@@ -1192,17 +1401,19 @@ async function removePart(partId: number) {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-top: 15px;
-  border-top: 1px solid #f0dfe4;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #F0DDE3);
 }
 
-.parts > span:not(.eyebrow) {
-  color: #a18a8a;
-  font-size: 0.86rem;
+.parts-heading h4 {
+  margin: 0;
+  color: var(--text, #704D4C);
+  font-size: 0.9rem;
+  font-weight: 750;
 }
 
-.parts .eyebrow {
-  margin-bottom: 0;
+.parts-heading .section-eyebrow {
+  margin-bottom: 4px;
 }
 
 .parts-list {
@@ -1217,18 +1428,30 @@ async function removePart(partId: number) {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid #f0dfe4;
-  border-radius: 11px;
-  background: #fff7f9;
+  border: 1px solid var(--border, #F0DDE3);
+  border-radius: 12px;
+  background: var(--pink-bg, #FDF6F8);
 }
 
 .part-info {
-  color: #876d70;
-  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted, #876D70);
+  font-size: 0.88rem;
+}
+
+.part-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pink, #D58BA4);
 }
 
 .part-info strong {
-  color: #704d4c;
+  color: var(--text, #704D4C);
+  font-weight: 750;
 }
 
 .part-actions {
@@ -1241,44 +1464,110 @@ async function removePart(partId: number) {
 .small-danger {
   min-height: 32px;
   padding: 6px 11px;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  border-radius: 9px;
+  font-size: 0.77rem;
 }
 
 .small-button {
-  border: 1px solid #eacbd5;
-  background: #fff;
-  color: #a7637e;
+  border: 1px solid var(--border, #EACBD5);
+  background: var(--surface, #fff);
+  color: var(--pink-dark, #A7637E);
 }
 
 .small-button:hover {
-  background: #f9e8ee;
+  border-color: var(--pink, #D58BA4);
+  background: var(--pink-light, #F9E5EC);
 }
 
 .small-danger {
-  border: 1px solid #edc4c4;
-  background: #fffafa;
-  color: #bd7474;
+  border: 1px solid #EDC4C4;
+  background: #FFFAFA;
+  color: #BD7474;
 }
 
 .small-danger:hover {
-  background: #fff0f0;
+  background: #FFF0F0;
 }
 
-.parts > .secondary {
+.no-parts {
+  padding: 13px;
+  border: 1px dashed var(--border, #EACBD5);
+  border-radius: 11px;
+  background: var(--pink-bg, #FDF6F8);
+  color: var(--text-muted, #A18A8A);
+  font-size: 0.83rem;
+}
+
+.add-part-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   width: fit-content;
+  min-height: 35px;
+  padding: 7px 12px;
+  border: 1px dashed var(--pink, #D58BA4);
+  border-radius: 10px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #A7637E);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-part-button:hover {
+  border-style: solid;
+  background: var(--pink-soft, #F1D9E1);
+}
+
+.add-part-button span {
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 /* ESTADO VAZIO */
 
 .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   padding: 32px 20px;
-  border: 1px dashed #dfb9c6;
-  border-radius: 16px;
-  background: #fff8fa;
-  color: #a18a8a;
-  font-size: 0.92rem;
+  border: 1px dashed var(--border, #EACBD5);
+  border-radius: 17px;
+  background: var(--surface, #FFFAFB);
+  color: var(--text-muted, #A18A8A);
+  font-size: 0.88rem;
   text-align: center;
+}
+
+.empty strong {
+  color: var(--text, #704D4C);
+  font-size: 0.95rem;
+}
+
+.empty > span:not(.loading-decoration) {
+  font-size: 0.82rem;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 3px;
+  border-radius: 15px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #B96F89);
+  font-size: 1.45rem;
+}
+
+.loading-decoration {
+  color: var(--pink, #D58BA4);
+  font-size: 1.5rem;
 }
 
 /* MODAIS */
@@ -1293,37 +1582,66 @@ async function removePart(partId: number) {
   padding: 20px;
   overflow-y: auto;
   background: rgba(75, 48, 56, 0.42);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(4px);
 }
 
 .modal {
   width: min(100%, 460px);
   max-height: calc(100vh - 40px);
-  padding: 26px;
+  padding: 25px;
   overflow-y: auto;
   overscroll-behavior: contain;
   box-sizing: border-box;
-  border: 1px solid #eacbd5;
-  border-radius: 20px;
-  background: #fffbfc;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 21px;
+  background: var(--surface, #FFFAFB);
   box-shadow: 0 18px 50px rgba(80, 45, 57, 0.18);
   scrollbar-width: thin;
-  scrollbar-color: #dba3b7 transparent;
+  scrollbar-color: var(--pink, #D58BA4) transparent;
 }
 
-.modal h2 {
-  margin: 0 0 20px;
-  color: #704d4c;
-  font-size: 1.35rem;
-}
-
-.modal label {
+.modal-heading {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  color: #795b60;
-  font-size: 0.88rem;
-  font-weight: 600;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.modal-heading h2 {
+  margin: 0;
+  color: var(--text, #704D4C);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.modal-heading .section-eyebrow {
+  margin-bottom: 5px;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 10px;
+  background: var(--pink-bg, #FDF6F8);
+  color: var(--pink-dark, #A7637E);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-close:hover:not(:disabled) {
+  background: var(--pink-light, #F9E5EC);
+}
+
+.modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .modal form {
@@ -1332,23 +1650,30 @@ async function removePart(partId: number) {
   gap: 16px;
 }
 
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text, #795B60);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
 .modal input,
 .modal textarea,
 .modal select {
   width: 100%;
-  min-height: 42px;
+  min-height: 43px;
   padding: 10px 12px;
   box-sizing: border-box;
-  border: 1px solid #e7cbd4;
-  border-radius: 10px;
+  border: 1px solid var(--border, #E7CBD4);
+  border-radius: 11px;
   outline: none;
   background: #fff;
-  color: #704d4c;
+  color: var(--text, #704D4C);
   font-family: inherit;
-  font-size: 0.92rem;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .modal textarea {
@@ -1358,19 +1683,19 @@ async function removePart(partId: number) {
 .modal input:focus,
 .modal textarea:focus,
 .modal select:focus {
-  border-color: #d58ba4;
+  border-color: var(--pink, #D58BA4);
   box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.15);
 }
 
 .modal input:disabled {
-  background: #f7eff2;
-  color: #ad9a9e;
+  background: var(--pink-bg, #F7EFF2);
+  color: var(--text-light, #AD9A9E);
   cursor: not-allowed;
 }
 
 .modal label small {
-  color: #a18a8a;
-  font-size: 0.78rem;
+  color: var(--text-muted, #A18A8A);
+  font-size: 0.77rem;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -1392,9 +1717,9 @@ async function removePart(partId: number) {
 }
 
 .finance-modal-description {
-  margin: -8px 0 18px;
-  color: #987b83;
-  font-size: 0.9rem;
+  margin: -7px 0 18px;
+  color: var(--text-muted, #987B83);
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 
@@ -1405,19 +1730,20 @@ async function removePart(partId: number) {
   flex-direction: column;
   gap: 7px;
   padding: 15px;
-  border: 1px solid #eacbd5;
-  border-radius: 12px;
-  background: #fdf0f4;
-  color: #a7637e;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 13px;
+  background: var(--pink-light, #FDF0F4);
+  color: var(--pink-dark, #A7637E);
 }
 
 .remaining-preview span {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .remaining-preview strong {
-  color: #b96f89;
+  color: var(--pink-dark, #B96F89);
   font-size: 1.25rem;
+  font-weight: 800;
 }
 
 /* MENSAGENS */
@@ -1425,12 +1751,26 @@ async function removePart(partId: number) {
 .alert {
   margin: 0;
   padding: 11px 13px;
-  border: 1px solid #efcaca;
-  border-radius: 10px;
-  background: #fff2f2;
-  color: #b65f5f;
-  font-size: 0.86rem;
-  line-height: 1.4;
+  border: 1px solid #EFCACA;
+  border-radius: 11px;
+  background: #FFF2F2;
+  color: #B65F5F;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* ACESSIBILIDADE */
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.danger-outline:focus-visible,
+.small-button:focus-visible,
+.small-danger:focus-visible,
+.add-part-button:focus-visible,
+.modal-close:focus-visible,
+.back:focus-visible {
+  outline: 3px solid rgba(213, 139, 164, 0.35);
+  outline-offset: 2px;
 }
 
 /* RESPONSIVIDADE */
@@ -1447,7 +1787,7 @@ async function removePart(partId: number) {
 
 @media (max-width: 650px) {
   .details {
-    gap: 18px;
+    gap: 19px;
   }
 
   .detail-head {
@@ -1456,7 +1796,7 @@ async function removePart(partId: number) {
   }
 
   .detail-head h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
 
   .action-group {
@@ -1475,10 +1815,10 @@ async function removePart(partId: number) {
     font-size: 1.08rem;
   }
 
-  .section-head .primary {
+  .section-head > .primary {
     flex-shrink: 0;
     padding: 9px 11px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .finance-section {
@@ -1498,8 +1838,11 @@ async function removePart(partId: number) {
   }
 
   .piece-card {
-    flex-direction: column;
     padding: 18px;
+  }
+
+  .piece-heading {
+    flex-direction: column;
   }
 
   .piece-actions {
@@ -1541,8 +1884,12 @@ async function removePart(partId: number) {
     flex-direction: column;
   }
 
-  .section-head .primary {
+  .section-head > .primary {
     width: 100%;
+  }
+
+  .delivery-date {
+    align-items: flex-start;
   }
 }
 

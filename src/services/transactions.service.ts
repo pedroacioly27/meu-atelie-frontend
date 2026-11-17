@@ -1,5 +1,6 @@
 
 import api from "./api";
+
 import type {
   Transaction,
   CreateTransactionPayload,
@@ -29,6 +30,7 @@ export async function updateTransaction(
     `/transactions/${id}`,
     payload,
   );
+
   return data;
 }
 

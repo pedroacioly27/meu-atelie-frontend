@@ -3,7 +3,7 @@
   <AppLayout>
     <div class="profile-page">
       <div class="profile-card">
-        <div class="profile-heading">
+        <header class="profile-heading">
           <div>
             <span class="eyebrow">MINHA CONTA</span>
             <h2>Meu perfil</h2>
@@ -12,10 +12,12 @@
             </p>
           </div>
 
-          <div class="heading-icon">♡</div>
-        </div>
+          <div class="heading-icon">
+            ♡
+          </div>
+        </header>
 
-        <div class="profile-user">
+        <section class="profile-user">
           <div class="profile-avatar">
             {{
               auth.user?.name
@@ -29,15 +31,27 @@
               {{ auth.user?.name || 'Nome não informado' }}
             </strong>
 
-            <span>Minha conta</span>
+            <span>
+              Minha conta
+            </span>
           </div>
-        </div>
 
-        <div class="profile-divider"></div>
+          <div class="account-badge">
+            <span class="status-dot"></span>
+            Conta ativa
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <span class="eyebrow">INFORMAÇÕES</span>
+          <h3>Dados da conta</h3>
+        </div>
 
         <div class="profile-data">
           <div class="data-item">
-            <div class="data-icon">♡</div>
+            <div class="data-icon">
+              ♡
+            </div>
 
             <div class="data-content">
               <small>Nome completo</small>
@@ -48,7 +62,9 @@
           </div>
 
           <div class="data-item">
-            <div class="data-icon">@</div>
+            <div class="data-icon email-icon">
+              @
+            </div>
 
             <div class="data-content">
               <small>Endereço de e-mail</small>
@@ -59,13 +75,19 @@
           </div>
         </div>
 
-        <div class="profile-footer">
-          <span class="footer-icon">✿</span>
-          <p>
-            Seus dados de acesso estão reunidos aqui para
-            facilitar a consulta da sua conta.
-          </p>
-        </div>
+        <footer class="profile-footer">
+          <div class="footer-icon">
+            ✿
+          </div>
+
+          <div>
+            <strong>Seus dados em um só lugar</strong>
+            <p>
+              Seus dados de acesso estão reunidos aqui para
+              facilitar a consulta da sua conta.
+            </p>
+          </div>
+        </footer>
       </div>
     </div>
   </AppLayout>
@@ -83,136 +105,193 @@ const auth = useAuthStore()
 
 <style scoped>
 .profile-page {
-  max-width: 760px;
+  width: 100%;
+  max-width: 800px;
   margin: 0 auto;
   padding: 12px 0 40px;
 }
 
 .profile-card {
   padding: 30px;
-  background: var(--color-cream);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border, #f0dce4);
   border-radius: 20px;
-  box-shadow: 0 4px 16px rgba(112, 77, 76, 0.04);
+  background: var(--surface, #fff);
+  box-shadow: 0 4px 16px rgba(112, 77, 76, 0.045);
 }
+
+/* Cabeçalho */
 
 .profile-heading {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
   gap: 20px;
   margin-bottom: 28px;
 }
 
 .eyebrow {
   display: block;
-  color: var(--color-pink-dark);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+  margin-bottom: 6px;
+  color: var(--pink-dark, #bd718e);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
 }
 
 .profile-heading h2 {
-  margin: 7px 0;
-  color: var(--color-brown);
+  margin: 0 0 7px;
+  color: var(--text, #59434c);
   font-size: 25px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .profile-heading p {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--text-muted, #927d85);
   font-size: 13px;
   line-height: 1.6;
 }
 
 .heading-icon {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
-  background: var(--color-pink-soft);
-  color: var(--color-pink-dark);
-  font-size: 27px;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--pink-light, #fbe5ed);
+  color: var(--pink-dark, #bd718e);
+  font-size: 30px;
 }
+
+/* Identificação da conta */
 
 .profile-user {
   display: flex;
   align-items: center;
   gap: 17px;
-  padding: 20px;
-  border-radius: 15px;
-  background: var(--color-pink-bg);
+  padding: 21px;
+  border: 1px solid var(--border, #f0dce4);
+  border-radius: 17px;
+  background: var(--pink-bg, #fff8fa);
 }
 
 .profile-avatar {
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 66px;
+  height: 66px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--color-pink);
+  background: linear-gradient(
+    135deg,
+    var(--pink, #df9bb4),
+    var(--pink-dark, #bd718e)
+  );
   color: #fff;
   font-size: 27px;
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(112, 77, 76, 0.08);
+  font-weight: 750;
+  box-shadow: 0 3px 10px rgba(189, 113, 142, 0.17);
 }
 
 .profile-user-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .profile-user-info strong {
-  color: var(--color-brown);
+  color: var(--text, #59434c);
   font-size: 16px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
 .profile-user-info span {
-  color: var(--color-muted);
+  color: var(--text-muted, #927d85);
   font-size: 12px;
 }
 
-.profile-divider {
-  height: 1px;
-  margin: 26px 0;
-  background: var(--color-border);
+.account-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid #d9eee4;
+  border-radius: 20px;
+  background: #f0faf4;
+  color: #54866b;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #70b78d;
+}
+
+/* Informações */
+
+.section-heading {
+  margin: 29px 0 16px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  color: var(--text, #59434c);
+  font-size: 17px;
+  font-weight: 750;
 }
 
 .profile-data {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .data-item {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 15px;
   padding: 17px;
-  border: 1px solid var(--color-border);
-  border-radius: 13px;
-  background: #fffafb;
+  border: 1px solid var(--border, #f0dce4);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.data-item:hover {
+  border-color: var(--pink, #df9bb4);
+  background: var(--pink-bg, #fff8fa);
 }
 
 .data-icon {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: var(--color-pink-soft);
-  color: var(--color-pink-dark);
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--pink-light, #fbe5ed);
+  color: var(--pink-dark, #bd718e);
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.email-icon {
   font-size: 19px;
-  font-weight: 600;
 }
 
 .data-content {
@@ -223,38 +302,59 @@ const auth = useAuthStore()
 }
 
 .data-content small {
-  color: var(--color-muted);
+  color: var(--text-muted, #927d85);
   font-size: 11px;
 }
 
 .data-content strong {
-  color: var(--color-brown);
+  color: var(--text, #59434c);
   font-size: 14px;
+  font-weight: 650;
   overflow-wrap: anywhere;
 }
+
+/* Rodapé */
 
 .profile-footer {
   display: flex;
   align-items: center;
-  gap: 11px;
-  margin-top: 25px;
-  padding: 15px 17px;
-  border-radius: 12px;
-  background: var(--color-pink-soft);
+  gap: 13px;
+  margin-top: 26px;
+  padding: 17px;
+  border: 1px solid var(--border, #f0dce4);
+  border-radius: 15px;
+  background: var(--pink-bg, #fff8fa);
 }
 
 .footer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  color: var(--color-pink-dark);
-  font-size: 21px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pink-light, #fbe5ed);
+  color: var(--pink-dark, #bd718e);
+  font-size: 22px;
+}
+
+.profile-footer strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text, #59434c);
+  font-size: 12px;
+  font-weight: 750;
 }
 
 .profile-footer p {
   margin: 0;
-  color: var(--color-brown-light);
+  color: var(--text-muted, #927d85);
   font-size: 12px;
   line-height: 1.6;
 }
+
+/* Responsividade */
 
 @media (max-width: 600px) {
   .profile-page {
@@ -262,16 +362,25 @@ const auth = useAuthStore()
   }
 
   .profile-card {
-    padding: 20px 16px;
-    border-radius: 16px;
+    padding: 21px 16px;
+    border-radius: 17px;
   }
 
   .profile-heading h2 {
     font-size: 22px;
   }
 
+  .heading-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+    font-size: 26px;
+  }
+
   .profile-user {
-    padding: 15px;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 16px;
   }
 
   .profile-avatar {
@@ -280,8 +389,21 @@ const auth = useAuthStore()
     font-size: 23px;
   }
 
+  .profile-user-info {
+    flex-basis: calc(100% - 75px);
+  }
+
+  .account-badge {
+    margin-left: 69px;
+  }
+
   .data-item {
     padding: 14px 12px;
+  }
+
+  .profile-footer {
+    align-items: flex-start;
+    padding: 14px;
   }
 }
 </style>

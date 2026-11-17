@@ -36,7 +36,7 @@
         </button>
       </div>
 
-      <div class="filter-section">
+      <section class="filter-section">
         <div class="filter-heading">
           <div>
             <span class="section-eyebrow">Organize sua lista</span>
@@ -61,9 +61,10 @@
             {{ filter.label }}
           </button>
         </div>
-      </div>
+      </section>
 
       <div v-if="loading" class="empty">
+        <span class="loading-decoration">✿</span>
         Carregando encomendas...
       </div>
 
@@ -392,8 +393,8 @@ async function removeOrder(id: number) {
 .orders-page {
   display: flex;
   flex-direction: column;
-  gap: 23px;
-  padding-bottom: 24px;
+  gap: 25px;
+  padding-bottom: 28px;
 }
 
 /* Cabeçalho */
@@ -409,25 +410,26 @@ async function removeOrder(id: number) {
 .section-eyebrow {
   display: inline-block;
   margin-bottom: 6px;
-  color: #B96F89;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  color: var(--pink-dark, #B96F89);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .page-actions h2 {
   margin: 0;
-  color: #704D4C;
-  font-size: 1.65rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  color: var(--text, #704D4C);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
 .page-actions p {
   margin: 7px 0 0;
-  color: #987777;
+  color: var(--text-muted, #987777);
   font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .new-order-button {
@@ -435,26 +437,27 @@ async function removeOrder(id: number) {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 44px;
-  padding: 11px 18px;
-  border: none;
-  border-radius: 12px;
-  background: #D58BA4;
+  min-height: 45px;
+  padding: 11px 19px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--pink, #D58BA4), var(--pink-dark, #B96F89));
   color: #fff;
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: 0.88rem;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 5px 13px rgba(185, 111, 137, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .new-order-button:hover {
-  background: #B96F89;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(185, 111, 137, 0.25);
 }
 
 .new-order-button span {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1;
 }
 
@@ -464,35 +467,36 @@ async function removeOrder(id: number) {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid #EACBD5;
-  border-radius: 13px;
-  background: #FFFAFB;
+  gap: 11px;
+  min-height: 51px;
+  padding: 0 15px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 15px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 2px 8px rgba(150, 95, 110, 0.035);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search:focus-within {
-  border-color: #D58BA4;
+  border-color: var(--pink, #D58BA4);
   box-shadow: 0 0 0 3px rgba(213, 139, 164, 0.13);
 }
 
 .search-icon {
-  color: #B96F89;
-  font-size: 1.5rem;
+  color: var(--pink-dark, #B96F89);
+  font-size: 1.55rem;
   line-height: 1;
 }
 
 .search input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 46px;
   padding: 0;
   border: none;
   outline: none;
   background: transparent;
-  color: #704D4C;
+  color: var(--text, #704D4C);
   font-size: 0.88rem;
   box-shadow: none;
 }
@@ -504,21 +508,26 @@ async function removeOrder(id: number) {
 }
 
 .search input::placeholder {
-  color: #B49B9D;
+  color: var(--text-light, #B49B9D);
 }
 
 .clear-search {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   border: none;
   border-radius: 50%;
-  background: #F1D9E1;
-  color: #A96680;
+  background: var(--pink-soft, #F1D9E1);
+  color: var(--pink-dark, #A96680);
   font-size: 1.15rem;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.clear-search:hover {
+  background: var(--pink-light, #F9E5EC);
 }
 
 /* Filtros */
@@ -526,7 +535,12 @@ async function removeOrder(id: number) {
 .filter-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
+  padding: 17px 19px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 17px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 3px 12px rgba(150, 95, 110, 0.035);
 }
 
 .filter-heading {
@@ -538,19 +552,23 @@ async function removeOrder(id: number) {
 
 .section-eyebrow {
   margin-bottom: 4px;
-  font-size: 0.67rem;
+  font-size: 0.65rem;
 }
 
 .filter-heading h3 {
   margin: 0;
-  color: #704D4C;
+  color: var(--text, #704D4C);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .results-count {
-  color: #987777;
-  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #A96680);
+  font-size: 0.76rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -562,26 +580,27 @@ async function removeOrder(id: number) {
 
 .filter-button {
   padding: 9px 15px;
-  border: 1px solid #EACBD5;
+  border: 1px solid var(--border, #EACBD5);
   border-radius: 20px;
-  background: #FFFAFB;
-  color: #987777;
-  font-size: 0.82rem;
-  font-weight: 550;
+  background: var(--surface, #FFFAFB);
+  color: var(--text-muted, #987777);
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .filter-button:hover {
-  border-color: #D58BA4;
-  color: #A96680;
+  border-color: var(--pink, #D58BA4);
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #A96680);
 }
 
 .filter-button.active {
-  border-color: #D58BA4;
-  background: #F1D9E1;
-  color: #92536B;
-  font-weight: 700;
+  border-color: var(--pink, #D58BA4);
+  background: var(--pink-soft, #F1D9E1);
+  color: var(--pink-dark, #92536B);
+  font-weight: 750;
 }
 
 /* Cartões */
@@ -590,7 +609,7 @@ async function removeOrder(id: number) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 17px;
+  gap: 18px;
 }
 
 .order-card {
@@ -599,28 +618,29 @@ async function removeOrder(id: number) {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #EACBD5;
+  border: 1px solid var(--border, #EACBD5);
   border-top: 4px solid #D8B4C0;
-  border-radius: 17px;
-  background: #FFFAFB;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 19px;
+  background: var(--surface, #FFFAFB);
+  box-shadow: 0 3px 12px rgba(150, 95, 110, 0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .order-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(150, 95, 110, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 9px 23px rgba(150, 95, 110, 0.1);
 }
 
 .order-card.status-pending {
-  border-top-color: #DDAA69;
+  border-top-color: var(--peach, #DDAA69);
 }
 
 .order-card.status-in_production {
-  border-top-color: #A99ACB;
+  border-top-color: var(--lavender, #A99ACB);
 }
 
 .order-card.status-completed {
-  border-top-color: #91B89B;
+  border-top-color: var(--mint, #91B89B);
 }
 
 .order-card-link {
@@ -628,7 +648,7 @@ async function removeOrder(id: number) {
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 17px 17px 0;
+  padding: 18px 18px 0;
   color: inherit;
   text-decoration: none;
 }
@@ -638,37 +658,38 @@ async function removeOrder(id: number) {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding-right: 40px;
 }
 
 .avatar.large {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 43px;
-  height: 43px;
-  border: 1px solid #EACBD5;
-  border-radius: 14px;
-  background: #F9E5EC;
-  color: #A96680;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 15px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #A96680);
   font-size: 1.05rem;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 .id {
-  color: #B49B9D;
+  color: var(--text-light, #B49B9D);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .status-label {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  margin-top: 13px;
-  padding: 5px 10px;
+  margin-top: 14px;
+  padding: 5px 11px;
   border-radius: 20px;
-  font-size: 0.73rem;
-  font-weight: 650;
+  font-size: 0.72rem;
+  font-weight: 750;
 }
 
 .status-label.status-pending {
@@ -689,9 +710,9 @@ async function removeOrder(id: number) {
 .order-card h3 {
   overflow: hidden;
   margin: 11px 0 0;
-  color: #704D4C;
+  color: var(--text, #704D4C);
   font-size: 1.08rem;
-  font-weight: 750;
+  font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -701,9 +722,9 @@ async function removeOrder(id: number) {
   min-height: 36px;
   overflow: hidden;
   margin: 5px 0 0;
-  color: #987777;
+  color: var(--text-muted, #987777);
   font-size: 0.82rem;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -716,45 +737,45 @@ async function removeOrder(id: number) {
   align-items: center;
   gap: 5px;
   margin-top: 12px;
-  color: #987777;
-  font-size: 0.78rem;
+  color: var(--text-muted, #987777);
+  font-size: 0.77rem;
 }
 
 .delivery-info strong {
-  color: #A96680;
-  font-weight: 700;
+  color: var(--pink-dark, #A96680);
+  font-weight: 750;
 }
 
 .delivery-icon {
   margin-right: 2px;
-  color: #B96F89;
+  color: var(--pink-dark, #B96F89);
 }
 
-/* Financeiro do cartão */
+/* Financeiro */
 
 .finance-section {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin-top: 15px;
-  padding: 12px;
-  border: 1px solid #EACBD5;
-  border-radius: 12px;
-  background: #FDF6F8;
+  margin-top: 16px;
+  padding: 13px;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 14px;
+  background: var(--pink-bg, #FDF6F8);
 }
 
 .finance-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
-  color: #A96680;
+  margin-bottom: 5px;
+  color: var(--pink-dark, #A96680);
   font-size: 0.77rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .finance-decoration {
-  color: #D58BA4;
+  color: var(--pink, #D58BA4);
   font-size: 1rem;
 }
 
@@ -764,22 +785,22 @@ async function removeOrder(id: number) {
   justify-content: space-between;
   gap: 10px;
   padding: 4px 0;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
 }
 
 .finance-row > span:first-child {
-  color: #987777;
+  color: var(--text-muted, #987777);
 }
 
 .finance-row strong {
-  color: #704D4C;
-  font-weight: 700;
+  color: var(--text, #704D4C);
+  font-weight: 750;
   text-align: right;
 }
 
 .finance-not-informed {
-  color: #B49B9D;
-  font-size: 0.76rem;
+  color: var(--text-light, #B49B9D);
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -789,27 +810,27 @@ async function removeOrder(id: number) {
   justify-content: space-between;
   gap: 8px;
   margin-top: 7px;
-  padding: 9px 10px;
+  padding: 10px;
   border: 1px solid;
-  border-radius: 9px;
-  font-size: 0.78rem;
-  font-weight: 650;
+  border-radius: 10px;
+  font-size: 0.77rem;
+  font-weight: 700;
 }
 
 .finance-balance strong {
-  font-size: 0.86rem;
-  font-weight: 750;
+  font-size: 0.85rem;
+  font-weight: 800;
   text-align: right;
 }
 
 .finance-pending {
   border-color: #EACBD5;
-  background: #F9E5EC;
-  color: #A96680;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #A96680);
 }
 
 .finance-pending strong {
-  color: #A96680;
+  color: var(--pink-dark, #A96680);
 }
 
 .finance-paid {
@@ -824,13 +845,13 @@ async function removeOrder(id: number) {
 
 .finance-unknown {
   justify-content: center;
-  border-color: #EACBD5;
+  border-color: var(--border, #EACBD5);
   background: #F9EDF1;
-  color: #987777;
+  color: var(--text-muted, #987777);
   text-align: center;
 }
 
-/* Rodapé do cartão */
+/* Rodapé */
 
 .card-bottom {
   display: flex;
@@ -839,24 +860,25 @@ async function removeOrder(id: number) {
   gap: 10px;
   margin-top: auto;
   padding: 15px 0;
-  border-top: 1px solid #F0DDE3;
-  color: #987777;
-  font-size: 0.78rem;
+  border-top: 1px solid var(--border, #F0DDE3);
+  color: var(--text-muted, #987777);
+  font-size: 0.77rem;
 }
 
 .card-bottom b {
-  color: #B96F89;
-  font-weight: 700;
+  color: var(--pink-dark, #B96F89);
+  font-weight: 750;
   white-space: nowrap;
 }
 
 .card-bottom b span {
+  display: inline-block;
   margin-left: 3px;
-  transition: margin 0.2s;
+  transition: transform 0.2s;
 }
 
 .order-card-link:hover .card-bottom b span {
-  margin-left: 7px;
+  transform: translateX(4px);
 }
 
 /* Excluir */
@@ -869,14 +891,14 @@ async function removeOrder(id: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 33px;
+  height: 33px;
   padding: 0;
-  border: 1px solid #EACBD5;
-  border-radius: 9px;
-  background: #FFFAFB;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 10px;
+  background: var(--surface, #FFFAFB);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .delete-order:hover {
@@ -897,7 +919,7 @@ async function removeOrder(id: number) {
   left: 4px;
   width: 5px;
   height: 2px;
-  border: 1px solid #B96F89;
+  border: 1px solid var(--pink-dark, #B96F89);
   border-bottom: 0;
   border-radius: 2px 2px 0 0;
 }
@@ -909,7 +931,7 @@ async function removeOrder(id: number) {
   width: 11px;
   height: 2px;
   border-radius: 2px;
-  background: #B96F89;
+  background: var(--pink-dark, #B96F89);
 }
 
 .trash-body {
@@ -918,7 +940,7 @@ async function removeOrder(id: number) {
   left: 2px;
   width: 9px;
   height: 10px;
-  border: 1.5px solid #B96F89;
+  border: 1.5px solid var(--pink-dark, #B96F89);
   border-top: 0;
   border-radius: 0 0 2px 2px;
 }
@@ -926,24 +948,24 @@ async function removeOrder(id: number) {
 /* Botão de status */
 
 .status-button {
-  width: calc(100% - 34px);
-  min-height: 38px;
-  margin: 0 17px 16px;
+  width: calc(100% - 36px);
+  min-height: 39px;
+  margin: 0 18px 17px;
   padding: 9px 12px;
-  border: 1px solid #EACBD5;
-  border-radius: 9px;
-  background: #FFFAFB;
-  color: #A96680;
-  font-size: 0.79rem;
-  font-weight: 650;
+  border: 1px solid var(--border, #EACBD5);
+  border-radius: 11px;
+  background: var(--surface, #FFFAFB);
+  color: var(--pink-dark, #A96680);
+  font-size: 0.78rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .status-button:hover:not(:disabled) {
-  border-color: #D58BA4;
-  background: #F9E5EC;
-  color: #92536B;
+  border-color: var(--pink, #D58BA4);
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #92536B);
 }
 
 .status-button:disabled {
@@ -951,30 +973,35 @@ async function removeOrder(id: number) {
   cursor: wait;
 }
 
-/* Estado vazio */
+/* Estados vazios */
 
 .empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 28px 20px;
-  border: 1px dashed #EACBD5;
-  border-radius: 15px;
-  background: #FFFAFB;
-  color: #987777;
+  gap: 9px;
+  padding: 32px 20px;
+  border: 1px dashed var(--border, #EACBD5);
+  border-radius: 17px;
+  background: var(--surface, #FFFAFB);
+  color: var(--text-muted, #987777);
   font-size: 0.86rem;
   text-align: center;
 }
 
+.loading-decoration {
+  color: var(--pink, #D58BA4);
+  font-size: 1.5rem;
+}
+
 .empty-state strong {
-  color: #704D4C;
-  font-size: 0.95rem;
+  color: var(--text, #704D4C);
+  font-size: 0.96rem;
 }
 
 .empty-state span {
-  color: #987777;
+  color: var(--text-muted, #987777);
   font-size: 0.82rem;
 }
 
@@ -982,13 +1009,13 @@ async function removeOrder(id: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   margin-bottom: 3px;
-  border-radius: 14px;
-  background: #F9E5EC;
-  color: #B96F89;
-  font-size: 1.4rem;
+  border-radius: 15px;
+  background: var(--pink-light, #F9E5EC);
+  color: var(--pink-dark, #B96F89);
+  font-size: 1.45rem;
 }
 
 /* Responsividade */
@@ -1010,17 +1037,21 @@ async function removeOrder(id: number) {
   }
 
   .page-actions h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
 
   .new-order-button {
     width: 100%;
   }
 
+  .filter-section {
+    padding: 15px;
+  }
+
   .filter-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 5px;
+    gap: 7px;
   }
 
   .financial-filters {
@@ -1029,26 +1060,26 @@ async function removeOrder(id: number) {
 
   .filter-button {
     padding: 8px 11px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
   .cards {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 14px;
   }
 
   .order-card-link {
-    padding: 15px 15px 0;
+    padding: 16px 16px 0;
   }
 
   .status-button {
-    width: calc(100% - 30px);
-    margin: 0 15px 15px;
+    width: calc(100% - 32px);
+    margin: 0 16px 16px;
   }
 
   .delete-order {
-    top: 15px;
-    right: 15px;
+    top: 16px;
+    right: 16px;
   }
 }
 </style>
