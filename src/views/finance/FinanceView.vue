@@ -785,8 +785,38 @@ const transactionsError = ref("");
 const typeFilter = ref<"ALL" | TransactionType>("ALL");
 const categoryFilter = ref("ALL");
 
-const filteredTransactions = computed(() => {
+const today = new Date();
+
+const startDate = ref(
+  getLocalDate(new Date(today.getFullYear(), today.getMonth(), 1)),
+);
+
+const endDate = ref(
+  getLocalDate(new Date(today.getFullYear(), today.getMonth() + 1, 0)),
+);
+
+// Período efetivamente aplicado pelo botão Filtrar
+const appliedStartDate = ref(startDate.value);
+const appliedEndDate = ref(endDate.value);
+
+// Movimentações dentro do período aplicado
+const periodTransactions = computed(() => {
   return transactions.value.filter((transaction) => {
+    const matchesStartDate =
+      !appliedStartDate.value ||
+      transaction.date >= appliedStartDate.value;
+
+    const matchesEndDate =
+      !appliedEndDate.value ||
+      transaction.date <= appliedEndDate.value;
+
+    return matchesStartDate && matchesEndDate;
+  });
+});
+
+// Histórico com filtros de tipo e categoria
+const filteredTransactions = computed(() => {
+  return periodTransactions.value.filter((transaction) => {
     const matchesType =
       typeFilter.value === "ALL" ||
       transaction.type === typeFilter.value;
@@ -806,7 +836,7 @@ const categoryTransactionSummary = computed(() => {
     return null;
   }
 
-  const selectedTransactions = transactions.value.filter((transaction) => {
+  const selectedTransactions = periodTransactions.value.filter((transaction) => {
     if (categoryFilter.value === "NONE") {
       return !transaction.category;
     }
@@ -863,16 +893,6 @@ function clearTransactionFilters() {
   typeFilter.value = "ALL";
   categoryFilter.value = "ALL";
 }
-
-const today = new Date();
-
-const startDate = ref(
-  getLocalDate(new Date(today.getFullYear(), today.getMonth(), 1)),
-);
-
-const endDate = ref(
-  getLocalDate(new Date(today.getFullYear(), today.getMonth() + 1, 0)),
-);
 
 /* Campos do formulário de cadastro */
 const description = ref("");
@@ -933,10 +953,16 @@ async function loadSummary() {
   loading.value = true;
 
   try {
-    summary.value = await getTransactionSummary({
+    const result = await getTransactionSummary({
       startDate: startDate.value || undefined,
       endDate: endDate.value || undefined,
     });
+
+    summary.value = result;
+
+    // Atualiza o período do histórico somente após a consulta funcionar.
+    appliedStartDate.value = startDate.value;
+    appliedEndDate.value = endDate.value;
   } catch (err) {
     console.error("Error loading financial summary:", err);
     error.value = "Não foi possível carregar o resumo financeiro.";
