@@ -55,12 +55,15 @@ export async function updateOrder(
     totalAmount?: number;
     paidAmount?: number;
     status?: Order["status"];
+    reopenMistake?: boolean;
   },
 ) {
   const { data } = await api.patch<Order>(`/orders/${id}`, payload);
   return data;
 }
 
-export async function deleteOrder(id: number) {
-  await api.delete(`/orders/${id}`);
+export async function deleteOrder(id: number, refunded: boolean) {
+  await api.delete(`/orders/${id}`, {
+    data: { refunded },
+  });
 }
