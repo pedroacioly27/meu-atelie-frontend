@@ -88,7 +88,7 @@
             type="button"
             title="Excluir encomenda"
             aria-label="Excluir encomenda"
-            @click.stop="removeOrder(order.id)"
+            @click.stop="openDeleteModal(order)"
           >
             <span class="trash-icon">
               <span class="trash-handle"></span>
@@ -196,6 +196,151 @@
         </div>
       </div>
 
+      <!-- MODAL DE REABERTURA -->
+      <div
+        v-if="showReopenModal"
+        class="reopen-modal-backdrop"
+        @click.self="closeReopenModal"
+      >
+        <section
+          class="reopen-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reopen-modal-title"
+        >
+          <div class="reopen-modal-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+
+          <span class="section-eyebrow">Atenção</span>
+
+          <h3 id="reopen-modal-title">Reabrir encomenda?</h3>
+
+          <p class="reopen-modal-description">
+            Você está prestes a voltar a encomenda
+            <strong v-if="orderToReopen">
+              #{{ String(orderToReopen.orderNumber).padStart(4, "0") }}
+              — {{ orderToReopen.clientName }}
+            </strong>
+            para o status pendente.
+          </p>
+
+          <div class="reopen-modal-warning">
+            <strong>O que vai acontecer:</strong>
+            <ul>
+              <li>O pagamento final será removido do financeiro.</li>
+              <li>O sinal recebido será preservado.</li>
+              <li>A encomenda voltará para a lista de pendentes.</li>
+            </ul>
+          </div>
+
+          <div class="reopen-modal-actions">
+            <button
+              type="button"
+              class="reopen-cancel-button"
+              :disabled="updatingOrderId !== null"
+              @click="closeReopenModal"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="reopen-confirm-button"
+              :disabled="updatingOrderId !== null"
+              @click="confirmReopenOrder"
+            >
+              {{
+                updatingOrderId !== null
+                  ? "Reabrindo..."
+                  : "Sim, reabrir encomenda"
+              }}
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- MODAL DE EXCLUSÃO -->
+      <div
+        v-if="showDeleteModal"
+        class="reopen-modal-backdrop"
+        @click.self="closeDeleteModal"
+      >
+        <section
+          class="reopen-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-modal-title"
+        >
+          <div class="reopen-modal-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="m19 6-1 14H6L5 6" />
+              <path d="M10 11v5M14 11v5" />
+            </svg>
+          </div>
+
+          <span class="section-eyebrow">Atenção</span>
+
+          <h3 id="delete-modal-title">Excluir encomenda?</h3>
+
+          <p class="reopen-modal-description">
+            Você está prestes a excluir a encomenda
+            <strong v-if="orderToDelete">
+              #{{ String(orderToDelete.orderNumber).padStart(4, "0") }}
+              — {{ orderToDelete.clientName }}
+            </strong>.
+          </p>
+
+          <div class="reopen-modal-warning">
+            <strong>O valor recebido foi devolvido à cliente?</strong>
+
+            <p>
+              Se houve estorno, o sistema registrará uma saída no financeiro,
+              preservando o histórico do recebimento original.
+            </p>
+          </div>
+
+          <p v-if="deleteError" class="alert">
+            {{ deleteError }}
+          </p>
+
+          <div class="reopen-modal-actions delete-modal-actions">
+            <button
+              type="button"
+              class="reopen-cancel-button"
+              :disabled="deletingOrder"
+              @click="closeDeleteModal"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="reopen-confirm-button"
+              :disabled="deletingOrder"
+              @click="confirmDeleteOrder(false)"
+            >
+              {{ deletingOrder ? "Excluindo..." : "Não houve estorno" }}
+            </button>
+
+            <button
+              type="button"
+              class="reopen-confirm-button refund-confirm-button"
+              :disabled="deletingOrder"
+              @click="confirmDeleteOrder(true)"
+            >
+              {{ deletingOrder ? "Excluindo..." : "Sim, houve estorno" }}
+            </button>
+          </div>
+        </section>
+      </div>
+
       <OrderCreateModal
         v-model="showCreateModal"
         @created="handleOrderCreated"
@@ -228,6 +373,16 @@ const showCreateModal = ref(false);
 
 const selectedFilter = ref<FinancialFilter>("all");
 const updatingOrderId = ref<number | null>(null);
+
+// Modal de reabertura
+const showReopenModal = ref(false);
+const orderToReopen = ref<Order | null>(null);
+
+// Modal de exclusão
+const showDeleteModal = ref(false);
+const orderToDelete = ref<Order | null>(null);
+const deletingOrder = ref(false);
+const deleteError = ref("");
 
 const financialFilters: {
   label: string;
@@ -345,14 +500,18 @@ function getStatusButtonLabel(order: Order): string {
 async function toggleOrderStatus(order: Order) {
   if (updatingOrderId.value !== null) return;
 
-  const newStatus: Order["status"] =
-    order.status === "COMPLETED" ? "PENDING" : "COMPLETED";
+  // Uma encomenda concluída precisa de confirmação antes de ser reaberta.
+  if (order.status === "COMPLETED") {
+    orderToReopen.value = order;
+    showReopenModal.value = true;
+    return;
+  }
 
   updatingOrderId.value = order.id;
 
   try {
     const updatedOrder = await updateOrder(order.id, {
-      status: newStatus,
+      status: "COMPLETED",
     });
 
     orders.value = orders.value.map((item) =>
@@ -366,6 +525,40 @@ async function toggleOrderStatus(order: Order) {
   }
 }
 
+function closeReopenModal() {
+  if (updatingOrderId.value !== null) return;
+
+  showReopenModal.value = false;
+  orderToReopen.value = null;
+}
+
+async function confirmReopenOrder() {
+  const order = orderToReopen.value;
+
+  if (!order || updatingOrderId.value !== null) return;
+
+  updatingOrderId.value = order.id;
+
+  try {
+    const updatedOrder = await updateOrder(order.id, {
+      status: "PENDING",
+      reopenMistake: true,
+    });
+
+    orders.value = orders.value.map((item) =>
+      item.id === updatedOrder.id ? updatedOrder : item,
+    );
+
+    showReopenModal.value = false;
+    orderToReopen.value = null;
+  } catch (error) {
+    console.error("Erro ao reabrir encomenda:", error);
+    alert("Não foi possível reabrir a encomenda. Tente novamente.");
+  } finally {
+    updatingOrderId.value = null;
+  }
+}
+
 function handleOrderCreated(order: Order) {
   orders.value = [
     order,
@@ -373,18 +566,47 @@ function handleOrderCreated(order: Order) {
   ];
 }
 
-async function removeOrder(id: number) {
-  const confirmed = confirm("Tem certeza que deseja excluir esta encomenda?");
+function openDeleteModal(order: Order) {
+  if (deletingOrder.value) return;
 
-  if (!confirmed) return;
+  orderToDelete.value = order;
+  deleteError.value = "";
+  showDeleteModal.value = true;
+}
+
+function closeDeleteModal() {
+  if (deletingOrder.value) return;
+
+  showDeleteModal.value = false;
+  orderToDelete.value = null;
+  deleteError.value = "";
+}
+
+async function confirmDeleteOrder(refunded: boolean) {
+  const order = orderToDelete.value;
+
+  if (!order || deletingOrder.value) return;
+
+  deletingOrder.value = true;
+  deleteError.value = "";
 
   try {
-    await deleteOrder(id);
+    await deleteOrder(order.id, refunded);
 
-    orders.value = orders.value.filter((order) => order.id !== id);
-  } catch (error) {
+    orders.value = orders.value.filter(
+      (item) => item.id !== order.id,
+    );
+
+    showDeleteModal.value = false;
+    orderToDelete.value = null;
+  } catch (error: any) {
     console.error("Erro ao excluir encomenda:", error);
-    alert("Não foi possível excluir a encomenda.");
+
+    deleteError.value =
+      error.response?.data?.message ||
+      "Não foi possível excluir a encomenda. Tente novamente.";
+  } finally {
+    deletingOrder.value = false;
   }
 }
 </script>
@@ -1018,6 +1240,176 @@ async function removeOrder(id: number) {
   font-size: 1.45rem;
 }
 
+/* MODAIS DE REABERTURA E EXCLUSÃO */
+
+.reopen-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(65, 39, 52, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.reopen-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid #f2dce5;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(65, 39, 52, 0.2);
+  animation: reopen-modal-enter 0.2s ease-out;
+}
+
+@keyframes reopen-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reopen-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border: 1px solid #f2dce5;
+  border-radius: 17px;
+  background: #fff2f6;
+  color: #c96f94;
+}
+
+.reopen-modal-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reopen-modal h3 {
+  margin: 0;
+  color: #604653;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.reopen-modal-description {
+  margin: 10px 0 18px;
+  color: #9a7d8a;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.reopen-modal-description strong {
+  color: #604653;
+}
+
+.reopen-modal-warning {
+  padding: 15px 16px;
+  border: 1px solid #f2dce5;
+  border-radius: 15px;
+  background: #fff8fa;
+  color: #765969;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.reopen-modal-warning strong {
+  color: #604653;
+}
+
+.reopen-modal-warning ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding-left: 19px;
+}
+
+.reopen-modal-warning p {
+  margin: 8px 0 0;
+}
+
+.reopen-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.reopen-modal-actions button {
+  min-height: 44px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.reopen-modal-actions button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.reopen-modal-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.reopen-cancel-button {
+  flex: 1;
+  border: 1px solid #ead9e0;
+  background: #ffffff;
+  color: #806b76;
+}
+
+.reopen-cancel-button:hover:not(:disabled) {
+  background: #fff7fa;
+}
+
+.reopen-confirm-button {
+  flex: 1.5;
+  border: 1px solid #c96f94;
+  background: linear-gradient(135deg, #e99bb7, #d77d9f);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(201, 111, 148, 0.18);
+}
+
+.reopen-confirm-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e38eae, #cd7095);
+}
+
+.delete-modal-actions {
+  flex-wrap: wrap;
+}
+
+.delete-modal-actions .reopen-cancel-button {
+  flex: 1 1 100%;
+}
+
+.delete-modal-actions .reopen-confirm-button {
+  flex: 1;
+}
+
+.refund-confirm-button {
+  border-color: #b96f89;
+  background: linear-gradient(135deg, #d58ba4, #b96f89);
+}
+
 /* Responsividade */
 
 @media (max-width: 1100px) {
@@ -1080,6 +1472,20 @@ async function removeOrder(id: number) {
   .delete-order {
     top: 16px;
     right: 16px;
+  }
+
+  .reopen-modal {
+    padding: 23px 19px;
+    border-radius: 20px;
+  }
+
+  .reopen-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .reopen-modal-actions button {
+    width: 100%;
+    min-height: 46px;
   }
 }
 </style>
