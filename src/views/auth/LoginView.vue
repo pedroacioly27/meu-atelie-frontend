@@ -18,6 +18,8 @@
           <input
             v-model="email"
             type="email"
+            name="email"
+            autocomplete="username"
             required
             placeholder="seu@email.com"
           />
@@ -28,6 +30,8 @@
           <input
             v-model="password"
             type="password"
+            name="password"
+          autocomplete="current-password"
             required
             placeholder="••••••••"
           />
